@@ -25,7 +25,7 @@ if '--contacto' not in sys.argv:
     t = json.loads(leer('tienda/textos.json'))
     for campo, tope in (('nombre', 30), ('corta', 80), ('subtitulo', 30), ('promocional', 170), ('palabras', 100), ('descripcion', 4000)): ok(0 < len(t[campo]) <= tope, f'tienda/textos.json: "{campo}" tiene {len(t[campo])} caracteres y el tope es {tope}')
     ok('no está afiliada' in t['descripcion'] and 'https://www.metro.cdmx.gob.mx' in t['descripcion'], 'La descripción debe decir que la app no es oficial y enlazar la fuente')
-    for f in ('google-play/ficha.txt', 'app-store/ficha.txt'): ok((R / 'tienda' / f).exists() and t['descripcion'] in leer(f'tienda/{f}'), f'tienda/{f} es anterior a los textos: ejecuta python scripts/crear_tienda.py listo-para-publicar')
+    for f in ('google-play/ficha.txt', 'app-store/ficha.txt'): ok((R / 'tienda' / f).exists() and t['descripcion'] in leer(f'tienda/{f}'), f'tienda/{f} es anterior a los textos: ejecuta python scripts/crear_tienda.py carpeta-de-capturas')
     def png(f):
         d = (R / f).read_bytes()[:33] if (R / f).exists() else b'\0' * 33; return int.from_bytes(d[16:20], 'big'), int.from_bytes(d[20:24], 'big'), d[25] in (4, 6)
     for f, an, al in (('tienda/google-play/icono-512.png', 512, 512), ('tienda/google-play/grafico-1024x500.png', 1024, 500), ('ios/icono.png', 1024, 1024)):

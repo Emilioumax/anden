@@ -30,7 +30,7 @@ Todo lo que piden las fichas está en `tienda/`: textos, respuestas a los formul
 1. Escribe tu nombre, correo y sitio en `src/data/contacto.json`, y ejecuta `python scripts/crear_paginas.py`. Aparecen en la app,
    en el aviso de privacidad y en la página de ayuda.
 2. Compila (`npm run build`), pasa `dist/` a `listo-para-publicar/` y genera de nuevo los paquetes de Android y iPhone.
-3. Ejecuta `python scripts/revisar_tiendas.py`: dice qué falta. Si cambias textos o pantallas, antes `python scripts/crear_tienda.py listo-para-publicar`.
+3. Ejecuta `python scripts/revisar_tiendas.py`: dice qué falta. Si cambias textos o pantallas, antes baja las capturas de la rama `capturas` de GitHub (las hacen las pruebas automáticas) y ejecuta `python scripts/crear_tienda.py carpeta-de-capturas`.
 4. Sube los cambios a https://github.com/Emilioumax/anden. En la pestaña Actions:
    - **Revisar para las tiendas** corre con cada cambio: valida el AAB con la herramienta de Google, abre la app en Android 16, la compila
      con Xcode y la abre en un iPhone y un iPad simulados. Deja capturas.
@@ -120,7 +120,7 @@ impide que otra página muestre la app dentro de la suya, y no se puede poner de
 - `scripts/crear_mapa.py`: genera el plano esquemático.
 - `scripts/crear_iconos.py`: genera los iconos de la web, Android, iPhone y las tiendas.
 - `scripts/crear_paginas.py`: genera el aviso de privacidad y la página de ayuda desde `src/data/`.
-- `scripts/crear_tienda.py`: genera las fichas y las capturas de `tienda/`.
+- `scripts/crear_tienda.py`: genera las fichas y las imágenes de `tienda/` a partir de capturas reales de cada teléfono.
 
 La navegación usa el hash de la dirección (`#mapa`), sin React Router: son cinco pantallas y así hay una dependencia menos.
 
