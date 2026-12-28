@@ -1,6 +1,7 @@
 # Revisa las apps con las herramientas oficiales de Google y Apple, en computadoras de GitHub.
 # Los resultados (capturas y paquetes) quedan en la pestaña Actions, dentro de cada ejecución.
 name: Revisar para las tiendas
+concurrency: { group: tiendas, cancel-in-progress: true }   # solo importa la versión más nueva
 on:
   push: { branches: [main] }
   workflow_dispatch:

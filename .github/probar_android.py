@@ -39,7 +39,7 @@ def paso(nombre, f):
 def cierto(c, m): assert c, m
 
 def estacion(campo, letras, nombre):
-    toca(campo); busca('Estaciones cerca'); adb('shell', 'input', 'text', letras); time.sleep(1.5); toca(nombre)
+    toca(campo); toca('estación o línea'); adb('shell', 'input', 'text', letras); time.sleep(1.5); toca(nombre)
 def viaje():
     toca('Rutas'); estacion('Sales de', 'panti', 'Pantitlán'); estacion('Llegas a', 'univ', 'Universidad'); busca('41 min'); foto('1-rutas')
 def compartir():
