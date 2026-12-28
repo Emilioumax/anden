@@ -1,0 +1,16 @@
+# Publica la versión web, el aviso de privacidad y la página de ayuda en GitHub Pages. Se activa a mano desde la pestaña Actions.
+name: Publicar el sitio
+on: workflow_dispatch
+permissions: { contents: read, pages: write, id-token: write }
+jobs:
+  sitio:
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: '${{ steps.p.outputs.page_url }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/revisar_tiendas.py --contacto   # no se publica un aviso de privacidad sin contacto
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: listo-para-publicar }
+      - id: p
+        uses: actions/deploy-pages@v4

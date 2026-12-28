@@ -1,0 +1,11 @@
+{
+  "name": "Andén: rutas del Metro CDMX", "short_name": "Andén", "lang": "es-MX",
+  "description": "Planificador no oficial de rutas del Metro de la Ciudad de México.",
+  "start_url": "./", "scope": "./", "id": "anden", "display": "standalone",
+  "background_color": "#2b3ff2", "theme_color": "#ffffff", "categories": ["travel", "navigation"],
+  "icons": [
+    { "src": "icono-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icono-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icono-mascara.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

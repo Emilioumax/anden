@@ -1,0 +1,37 @@
+=== Nombre de la app (27 de 30) ===
+Andén CDMX: rutas del Metro
+
+=== Descripción breve (73 de 80) ===
+Rutas del Metro de la CDMX paso a paso, también sin internet. No oficial.
+
+=== Descripción completa (1425 de 4000) ===
+Andén te dice cómo llegar en el Metro de la Ciudad de México: qué línea tomar, en qué dirección, dónde bajar y dónde transbordar.
+
+QUÉ PUEDES HACER
+• Comparar la ruta más rápida con la de menos transbordos.
+• Seguir el viaje paso a paso, estación por estación.
+• Ver las 12 líneas y las 163 estaciones en un mapa propio, con tu ruta marcada.
+• Encontrar las estaciones cercanas, solo si das permiso de ubicación.
+• Guardar viajes, estaciones, tu casa, tu trabajo y tu escuela.
+• Consultar horario, tarifa, avisos y cierres, con su fecha y su fuente.
+• Usar letra grande y modo oscuro.
+
+SIN INTERNET
+Todo viene dentro de la app. Calcula rutas en el andén, en el túnel o sin datos.
+
+TU PRIVACIDAD
+No hay cuentas, anuncios ni rastreo. Tus viajes y lugares se quedan en tu dispositivo y puedes borrarlos cuando quieras.
+
+ANTES DE VIAJAR
+Los tiempos son aproximados y no incluyen la espera del tren. Los transbordos son estimados. Los cierres se revisan a mano y se actualizan con cada versión: la app no tiene información en vivo.
+
+APP NO OFICIAL
+Andén es independiente. No representa al Sistema de Transporte Colectivo Metro ni al Gobierno de la Ciudad de México, y no está afiliada a ellos.
+
+Fuentes de la información:
+• Estaciones y tiempos: https://datos.cdmx.gob.mx/dataset/gtfs
+• Horario y tarifa: https://mexicocity.cdmx.gob.mx/e/getting-around/using-the-metro/?lang=es
+• Estado del servicio: https://www.metro.cdmx.gob.mx
+
+=== Notas de la versión (16 de 500) ===
+Primera versión.

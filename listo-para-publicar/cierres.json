@@ -1,0 +1,30 @@
+{
+  "actualizado": "2026-12-26",
+  "estaciones": [],
+  "tramos": [],
+  "avisos": [
+    {
+      "titulo": "Horario de fin de año",
+      "texto": "Se espera el mismo horario que el año pasado: 31 de diciembre de 5:00 a 23:00, con la última salida desde las terminales a las 22:30, y 1 de enero de 7:00 a 24:00. Confírmalo con el Metro antes de salir.",
+      "hasta": "2027-01-01",
+      "fuente": "La Silla Rota, con el horario del STC del año pasado",
+      "url": "https://lasillarota.com/metropoli/2025/12/31/horarios-de-transporte-publico-en-cdmx-este-31-de-diciembre-ano-nuevo-2026-575685.html"
+    },
+    {
+      "titulo": "Zócalo puede cerrar por eventos",
+      "texto": "Al 26 de diciembre la estación está abierta, pero suele cerrar cuando hay eventos o mucha gente en la plaza. Alternativas: Allende, Bellas Artes, Pino Suárez y San Juan de Letrán.",
+      "linea": "2",
+      "hasta": "2027-01-06",
+      "fuente": "Crónica, 26 de diciembre de 2026",
+      "url": "https://www.cronica.com.mx/metropoli/2026/12/26/quien-se-presenta-hoy-en-el-zocalo-cdmx-cartelera-completa-y-horarios-del-festival-luces-de-invierno-2026/"
+    },
+    {
+      "titulo": "Obras en la Línea 3 desde febrero de 2027",
+      "texto": "El STC anunció cierres paulatinos, por estación o por tramo. Todavía no publica el calendario.",
+      "linea": "3",
+      "hasta": "2027-02-28",
+      "fuente": "Infobae, 16 de diciembre de 2026",
+      "url": "https://www.infobae.com/mexico/2026/12/16/en-febrero-empezara-la-remodelacion-de-la-linea-3-del-metro-cdmx-revelan-posibles-cierres-y-el-tiempo-de-obras/"
+    }
+  ]
+}

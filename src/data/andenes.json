@@ -1,0 +1,1757 @@
+[
+ {
+  "id": "1-observatorio",
+  "linea": "1",
+  "estacion": "observatorio",
+  "nombre": "Observatorio",
+  "orden": 0,
+  "lat": 19.39828,
+  "lon": -99.2004
+ },
+ {
+  "id": "1-tacubaya",
+  "linea": "1",
+  "estacion": "tacubaya",
+  "nombre": "Tacubaya",
+  "orden": 1,
+  "lat": 19.40251,
+  "lon": -99.18764
+ },
+ {
+  "id": "1-juanacatlan",
+  "linea": "1",
+  "estacion": "juanacatlan",
+  "nombre": "Juanacatlán",
+  "orden": 2,
+  "lat": 19.41295,
+  "lon": -99.18198
+ },
+ {
+  "id": "1-chapultepec",
+  "linea": "1",
+  "estacion": "chapultepec",
+  "nombre": "Chapultepec",
+  "orden": 3,
+  "lat": 19.42075,
+  "lon": -99.17642
+ },
+ {
+  "id": "1-sevilla",
+  "linea": "1",
+  "estacion": "sevilla",
+  "nombre": "Sevilla",
+  "orden": 4,
+  "lat": 19.42185,
+  "lon": -99.17112
+ },
+ {
+  "id": "1-insurgentes",
+  "linea": "1",
+  "estacion": "insurgentes",
+  "nombre": "Insurgentes",
+  "orden": 5,
+  "lat": 19.42365,
+  "lon": -99.16329
+ },
+ {
+  "id": "1-cuauhtemoc",
+  "linea": "1",
+  "estacion": "cuauhtemoc",
+  "nombre": "Cuauhtémoc",
+  "orden": 6,
+  "lat": 19.42566,
+  "lon": -99.1546
+ },
+ {
+  "id": "1-balderas",
+  "linea": "1",
+  "estacion": "balderas",
+  "nombre": "Balderas",
+  "orden": 7,
+  "lat": 19.427,
+  "lon": -99.14948
+ },
+ {
+  "id": "1-salto-del-agua",
+  "linea": "1",
+  "estacion": "salto-del-agua",
+  "nombre": "Salto del Agua",
+  "orden": 8,
+  "lat": 19.42695,
+  "lon": -99.14341
+ },
+ {
+  "id": "1-isabel-la-catolica",
+  "linea": "1",
+  "estacion": "isabel-la-catolica",
+  "nombre": "Isabel la Católica",
+  "orden": 9,
+  "lat": 19.42639,
+  "lon": -99.13783
+ },
+ {
+  "id": "1-pino-suarez",
+  "linea": "1",
+  "estacion": "pino-suarez",
+  "nombre": "Pino Suárez",
+  "orden": 10,
+  "lat": 19.42592,
+  "lon": -99.13264
+ },
+ {
+  "id": "1-merced",
+  "linea": "1",
+  "estacion": "merced",
+  "nombre": "Merced",
+  "orden": 11,
+  "lat": 19.42549,
+  "lon": -99.12503
+ },
+ {
+  "id": "1-candelaria",
+  "linea": "1",
+  "estacion": "candelaria",
+  "nombre": "Candelaria",
+  "orden": 12,
+  "lat": 19.42954,
+  "lon": -99.12091
+ },
+ {
+  "id": "1-san-lazaro",
+  "linea": "1",
+  "estacion": "san-lazaro",
+  "nombre": "San Lázaro",
+  "orden": 13,
+  "lat": 19.43006,
+  "lon": -99.11426
+ },
+ {
+  "id": "1-moctezuma",
+  "linea": "1",
+  "estacion": "moctezuma",
+  "nombre": "Moctezuma",
+  "orden": 14,
+  "lat": 19.42685,
+  "lon": -99.1098
+ },
+ {
+  "id": "1-balbuena",
+  "linea": "1",
+  "estacion": "balbuena",
+  "nombre": "Balbuena",
+  "orden": 15,
+  "lat": 19.42336,
+  "lon": -99.10277
+ },
+ {
+  "id": "1-boulevard-puerto-aereo",
+  "linea": "1",
+  "estacion": "boulevard-puerto-aereo",
+  "nombre": "Boulevard Puerto Aéreo",
+  "orden": 16,
+  "lat": 19.41994,
+  "lon": -99.09626
+ },
+ {
+  "id": "1-gomez-farias",
+  "linea": "1",
+  "estacion": "gomez-farias",
+  "nombre": "Gómez Farías",
+  "orden": 17,
+  "lat": 19.41648,
+  "lon": -99.09021
+ },
+ {
+  "id": "1-zaragoza",
+  "linea": "1",
+  "estacion": "zaragoza",
+  "nombre": "Zaragoza",
+  "orden": 18,
+  "lat": 19.41192,
+  "lon": -99.08229
+ },
+ {
+  "id": "1-pantitlan",
+  "linea": "1",
+  "estacion": "pantitlan",
+  "nombre": "Pantitlán",
+  "orden": 19,
+  "lat": 19.41633,
+  "lon": -99.07474
+ },
+ {
+  "id": "2-cuatro-caminos",
+  "linea": "2",
+  "estacion": "cuatro-caminos",
+  "nombre": "Cuatro Caminos",
+  "orden": 0,
+  "lat": 19.45959,
+  "lon": -99.21584
+ },
+ {
+  "id": "2-panteones",
+  "linea": "2",
+  "estacion": "panteones",
+  "nombre": "Panteones",
+  "orden": 1,
+  "lat": 19.45864,
+  "lon": -99.20295
+ },
+ {
+  "id": "2-tacuba",
+  "linea": "2",
+  "estacion": "tacuba",
+  "nombre": "Tacuba",
+  "orden": 2,
+  "lat": 19.45938,
+  "lon": -99.18823
+ },
+ {
+  "id": "2-cuitlahuac",
+  "linea": "2",
+  "estacion": "cuitlahuac",
+  "nombre": "Cuitláhuac",
+  "orden": 3,
+  "lat": 19.45725,
+  "lon": -99.1815
+ },
+ {
+  "id": "2-popotla",
+  "linea": "2",
+  "estacion": "popotla",
+  "nombre": "Popotla",
+  "orden": 4,
+  "lat": 19.45291,
+  "lon": -99.17549
+ },
+ {
+  "id": "2-colegio-militar",
+  "linea": "2",
+  "estacion": "colegio-militar",
+  "nombre": "Colegio Militar",
+  "orden": 5,
+  "lat": 19.44927,
+  "lon": -99.17178
+ },
+ {
+  "id": "2-normal",
+  "linea": "2",
+  "estacion": "normal",
+  "nombre": "Normal",
+  "orden": 6,
+  "lat": 19.44456,
+  "lon": -99.16727
+ },
+ {
+  "id": "2-san-cosme",
+  "linea": "2",
+  "estacion": "san-cosme",
+  "nombre": "San Cosme",
+  "orden": 7,
+  "lat": 19.4419,
+  "lon": -99.16066
+ },
+ {
+  "id": "2-revolucion",
+  "linea": "2",
+  "estacion": "revolucion",
+  "nombre": "Revolución",
+  "orden": 8,
+  "lat": 19.43923,
+  "lon": -99.15423
+ },
+ {
+  "id": "2-hidalgo",
+  "linea": "2",
+  "estacion": "hidalgo",
+  "nombre": "Hidalgo",
+  "orden": 9,
+  "lat": 19.43755,
+  "lon": -99.14722
+ },
+ {
+  "id": "2-bellas-artes",
+  "linea": "2",
+  "estacion": "bellas-artes",
+  "nombre": "Bellas Artes",
+  "orden": 10,
+  "lat": 19.43638,
+  "lon": -99.14161
+ },
+ {
+  "id": "2-allende",
+  "linea": "2",
+  "estacion": "allende",
+  "nombre": "Allende",
+  "orden": 11,
+  "lat": 19.43556,
+  "lon": -99.13687
+ },
+ {
+  "id": "2-zocalo-tenochtitlan",
+  "linea": "2",
+  "estacion": "zocalo-tenochtitlan",
+  "nombre": "Zócalo/Tenochtitlan",
+  "orden": 12,
+  "lat": 19.4325,
+  "lon": -99.13225
+ },
+ {
+  "id": "2-pino-suarez",
+  "linea": "2",
+  "estacion": "pino-suarez",
+  "nombre": "Pino Suárez",
+  "orden": 13,
+  "lat": 19.42438,
+  "lon": -99.13294
+ },
+ {
+  "id": "2-san-antonio-abad",
+  "linea": "2",
+  "estacion": "san-antonio-abad",
+  "nombre": "San Antonio Abad",
+  "orden": 14,
+  "lat": 19.41602,
+  "lon": -99.13454
+ },
+ {
+  "id": "2-chabacano",
+  "linea": "2",
+  "estacion": "chabacano",
+  "nombre": "Chabacano",
+  "orden": 15,
+  "lat": 19.40918,
+  "lon": -99.13562
+ },
+ {
+  "id": "2-viaducto",
+  "linea": "2",
+  "estacion": "viaducto",
+  "nombre": "Viaducto",
+  "orden": 16,
+  "lat": 19.40087,
+  "lon": -99.1369
+ },
+ {
+  "id": "2-xola",
+  "linea": "2",
+  "estacion": "xola",
+  "nombre": "Xola",
+  "orden": 17,
+  "lat": 19.39521,
+  "lon": -99.13781
+ },
+ {
+  "id": "2-villa-de-cortes",
+  "linea": "2",
+  "estacion": "villa-de-cortes",
+  "nombre": "Villa de Cortés",
+  "orden": 18,
+  "lat": 19.38758,
+  "lon": -99.13896
+ },
+ {
+  "id": "2-nativitas",
+  "linea": "2",
+  "estacion": "nativitas",
+  "nombre": "Nativitas",
+  "orden": 19,
+  "lat": 19.38005,
+  "lon": -99.14002
+ },
+ {
+  "id": "2-portales",
+  "linea": "2",
+  "estacion": "portales",
+  "nombre": "Portales",
+  "orden": 20,
+  "lat": 19.36992,
+  "lon": -99.14157
+ },
+ {
+  "id": "2-ermita",
+  "linea": "2",
+  "estacion": "ermita",
+  "nombre": "Ermita",
+  "orden": 21,
+  "lat": 19.36198,
+  "lon": -99.1429
+ },
+ {
+  "id": "2-general-anaya",
+  "linea": "2",
+  "estacion": "general-anaya",
+  "nombre": "General Anaya",
+  "orden": 22,
+  "lat": 19.35324,
+  "lon": -99.14501
+ },
+ {
+  "id": "2-tasquena",
+  "linea": "2",
+  "estacion": "tasquena",
+  "nombre": "Tasqueña",
+  "orden": 23,
+  "lat": 19.34376,
+  "lon": -99.13953
+ },
+ {
+  "id": "3-indios-verdes",
+  "linea": "3",
+  "estacion": "indios-verdes",
+  "nombre": "Indios Verdes",
+  "orden": 0,
+  "lat": 19.49534,
+  "lon": -99.11951
+ },
+ {
+  "id": "3-deportivo-18-de-marzo",
+  "linea": "3",
+  "estacion": "deportivo-18-de-marzo",
+  "nombre": "Deportivo 18 de Marzo",
+  "orden": 1,
+  "lat": 19.48511,
+  "lon": -99.1255
+ },
+ {
+  "id": "3-potrero",
+  "linea": "3",
+  "estacion": "potrero",
+  "nombre": "Potrero",
+  "orden": 2,
+  "lat": 19.47719,
+  "lon": -99.13201
+ },
+ {
+  "id": "3-la-raza",
+  "linea": "3",
+  "estacion": "la-raza",
+  "nombre": "La Raza",
+  "orden": 3,
+  "lat": 19.46888,
+  "lon": -99.13951
+ },
+ {
+  "id": "3-tlatelolco",
+  "linea": "3",
+  "estacion": "tlatelolco",
+  "nombre": "Tlatelolco",
+  "orden": 4,
+  "lat": 19.45506,
+  "lon": -99.14313
+ },
+ {
+  "id": "3-guerrero",
+  "linea": "3",
+  "estacion": "guerrero",
+  "nombre": "Guerrero",
+  "orden": 5,
+  "lat": 19.44473,
+  "lon": -99.14519
+ },
+ {
+  "id": "3-hidalgo",
+  "linea": "3",
+  "estacion": "hidalgo",
+  "nombre": "Hidalgo",
+  "orden": 6,
+  "lat": 19.43738,
+  "lon": -99.14678
+ },
+ {
+  "id": "3-juarez",
+  "linea": "3",
+  "estacion": "juarez",
+  "nombre": "Juárez",
+  "orden": 7,
+  "lat": 19.43325,
+  "lon": -99.14768
+ },
+ {
+  "id": "3-balderas",
+  "linea": "3",
+  "estacion": "balderas",
+  "nombre": "Balderas",
+  "orden": 8,
+  "lat": 19.42648,
+  "lon": -99.14906
+ },
+ {
+  "id": "3-ninos-heroes-poder-judicial-cdmx",
+  "linea": "3",
+  "estacion": "ninos-heroes-poder-judicial-cdmx",
+  "nombre": "Niños Héroes/Poder Judicial CDMX",
+  "orden": 9,
+  "lat": 19.41948,
+  "lon": -99.15036
+ },
+ {
+  "id": "3-hospital-general",
+  "linea": "3",
+  "estacion": "hospital-general",
+  "nombre": "Hospital General",
+  "orden": 10,
+  "lat": 19.41376,
+  "lon": -99.15325
+ },
+ {
+  "id": "3-centro-medico",
+  "linea": "3",
+  "estacion": "centro-medico",
+  "nombre": "Centro Médico",
+  "orden": 11,
+  "lat": 19.40773,
+  "lon": -99.15515
+ },
+ {
+  "id": "3-etiopia-plaza-de-la-transparencia",
+  "linea": "3",
+  "estacion": "etiopia-plaza-de-la-transparencia",
+  "nombre": "Etiopía/Plaza de la Transparencia",
+  "orden": 12,
+  "lat": 19.39592,
+  "lon": -99.15603
+ },
+ {
+  "id": "3-eugenia",
+  "linea": "3",
+  "estacion": "eugenia",
+  "nombre": "Eugenia",
+  "orden": 13,
+  "lat": 19.38617,
+  "lon": -99.1572
+ },
+ {
+  "id": "3-division-del-norte",
+  "linea": "3",
+  "estacion": "division-del-norte",
+  "nombre": "División del Norte",
+  "orden": 14,
+  "lat": 19.37918,
+  "lon": -99.15948
+ },
+ {
+  "id": "3-zapata",
+  "linea": "3",
+  "estacion": "zapata",
+  "nombre": "Zapata",
+  "orden": 15,
+  "lat": 19.37119,
+  "lon": -99.16451
+ },
+ {
+  "id": "3-coyoacan",
+  "linea": "3",
+  "estacion": "coyoacan",
+  "nombre": "Coyoacán",
+  "orden": 16,
+  "lat": 19.36136,
+  "lon": -99.17086
+ },
+ {
+  "id": "3-viveros-derechos-humanos",
+  "linea": "3",
+  "estacion": "viveros-derechos-humanos",
+  "nombre": "Viveros/Derechos Humanos",
+  "orden": 17,
+  "lat": 19.35346,
+  "lon": -99.176
+ },
+ {
+  "id": "3-miguel-angel-de-quevedo",
+  "linea": "3",
+  "estacion": "miguel-angel-de-quevedo",
+  "nombre": "Miguel Ángel de Quevedo",
+  "orden": 18,
+  "lat": 19.34625,
+  "lon": -99.18076
+ },
+ {
+  "id": "3-copilco",
+  "linea": "3",
+  "estacion": "copilco",
+  "nombre": "Copilco",
+  "orden": 19,
+  "lat": 19.3361,
+  "lon": -99.17697
+ },
+ {
+  "id": "3-universidad",
+  "linea": "3",
+  "estacion": "universidad",
+  "nombre": "Universidad",
+  "orden": 20,
+  "lat": 19.32435,
+  "lon": -99.17394
+ },
+ {
+  "id": "4-martin-carrera",
+  "linea": "4",
+  "estacion": "martin-carrera",
+  "nombre": "Martín Carrera",
+  "orden": 0,
+  "lat": 19.48504,
+  "lon": -99.10437
+ },
+ {
+  "id": "4-talisman",
+  "linea": "4",
+  "estacion": "talisman",
+  "nombre": "Talismán",
+  "orden": 1,
+  "lat": 19.47436,
+  "lon": -99.10801
+ },
+ {
+  "id": "4-bondojito",
+  "linea": "4",
+  "estacion": "bondojito",
+  "nombre": "Bondojito",
+  "orden": 2,
+  "lat": 19.46463,
+  "lon": -99.11198
+ },
+ {
+  "id": "4-consulado",
+  "linea": "4",
+  "estacion": "consulado",
+  "nombre": "Consulado",
+  "orden": 3,
+  "lat": 19.45802,
+  "lon": -99.1139
+ },
+ {
+  "id": "4-canal-del-norte",
+  "linea": "4",
+  "estacion": "canal-del-norte",
+  "nombre": "Canal del Norte",
+  "orden": 4,
+  "lat": 19.44895,
+  "lon": -99.11613
+ },
+ {
+  "id": "4-morelos",
+  "linea": "4",
+  "estacion": "morelos",
+  "nombre": "Morelos",
+  "orden": 5,
+  "lat": 19.43966,
+  "lon": -99.11815
+ },
+ {
+  "id": "4-candelaria",
+  "linea": "4",
+  "estacion": "candelaria",
+  "nombre": "Candelaria",
+  "orden": 6,
+  "lat": 19.42876,
+  "lon": -99.11943
+ },
+ {
+  "id": "4-fray-servando",
+  "linea": "4",
+  "estacion": "fray-servando",
+  "nombre": "Fray Servando",
+  "orden": 7,
+  "lat": 19.42159,
+  "lon": -99.12053
+ },
+ {
+  "id": "4-jamaica",
+  "linea": "4",
+  "estacion": "jamaica",
+  "nombre": "Jamaica",
+  "orden": 8,
+  "lat": 19.41092,
+  "lon": -99.12174
+ },
+ {
+  "id": "4-santa-anita",
+  "linea": "4",
+  "estacion": "santa-anita",
+  "nombre": "Santa Anita",
+  "orden": 9,
+  "lat": 19.40289,
+  "lon": -99.1217
+ },
+ {
+  "id": "5-politecnico",
+  "linea": "5",
+  "estacion": "politecnico",
+  "nombre": "Politécnico",
+  "orden": 0,
+  "lat": 19.50068,
+  "lon": -99.14921
+ },
+ {
+  "id": "5-instituto-del-petroleo",
+  "linea": "5",
+  "estacion": "instituto-del-petroleo",
+  "nombre": "Instituto del Petróleo",
+  "orden": 1,
+  "lat": 19.48934,
+  "lon": -99.14471
+ },
+ {
+  "id": "5-autobuses-del-norte",
+  "linea": "5",
+  "estacion": "autobuses-del-norte",
+  "nombre": "Autobuses del Norte",
+  "orden": 2,
+  "lat": 19.47907,
+  "lon": -99.14065
+ },
+ {
+  "id": "5-la-raza",
+  "linea": "5",
+  "estacion": "la-raza",
+  "nombre": "La Raza",
+  "orden": 3,
+  "lat": 19.46967,
+  "lon": -99.13652
+ },
+ {
+  "id": "5-misterios",
+  "linea": "5",
+  "estacion": "misterios",
+  "nombre": "Misterios",
+  "orden": 4,
+  "lat": 19.46311,
+  "lon": -99.13024
+ },
+ {
+  "id": "5-valle-gomez",
+  "linea": "5",
+  "estacion": "valle-gomez",
+  "nombre": "Valle Gómez",
+  "orden": 5,
+  "lat": 19.45887,
+  "lon": -99.11949
+ },
+ {
+  "id": "5-consulado",
+  "linea": "5",
+  "estacion": "consulado",
+  "nombre": "Consulado",
+  "orden": 6,
+  "lat": 19.45514,
+  "lon": -99.11354
+ },
+ {
+  "id": "5-eduardo-molina",
+  "linea": "5",
+  "estacion": "eduardo-molina",
+  "nombre": "Eduardo Molina",
+  "orden": 7,
+  "lat": 19.4514,
+  "lon": -99.1053
+ },
+ {
+  "id": "5-aragon",
+  "linea": "5",
+  "estacion": "aragon",
+  "nombre": "Aragón",
+  "orden": 8,
+  "lat": 19.45126,
+  "lon": -99.09621
+ },
+ {
+  "id": "5-oceania",
+  "linea": "5",
+  "estacion": "oceania",
+  "nombre": "Oceanía",
+  "orden": 9,
+  "lat": 19.44502,
+  "lon": -99.08687
+ },
+ {
+  "id": "5-terminal-aerea",
+  "linea": "5",
+  "estacion": "terminal-aerea",
+  "nombre": "Terminal Aérea",
+  "orden": 10,
+  "lat": 19.43427,
+  "lon": -99.08808
+ },
+ {
+  "id": "5-hangares",
+  "linea": "5",
+  "estacion": "hangares",
+  "nombre": "Hangares",
+  "orden": 11,
+  "lat": 19.42435,
+  "lon": -99.08813
+ },
+ {
+  "id": "5-pantitlan",
+  "linea": "5",
+  "estacion": "pantitlan",
+  "nombre": "Pantitlán",
+  "orden": 12,
+  "lat": 19.4151,
+  "lon": -99.07433
+ },
+ {
+  "id": "6-el-rosario",
+  "linea": "6",
+  "estacion": "el-rosario",
+  "nombre": "El Rosario",
+  "orden": 0,
+  "lat": 19.50463,
+  "lon": -99.19977
+ },
+ {
+  "id": "6-tezozomoc",
+  "linea": "6",
+  "estacion": "tezozomoc",
+  "nombre": "Tezozómoc",
+  "orden": 1,
+  "lat": 19.4949,
+  "lon": -99.19602
+ },
+ {
+  "id": "6-uam-azcapotzalco",
+  "linea": "6",
+  "estacion": "uam-azcapotzalco",
+  "nombre": "UAM Azcapotzalco",
+  "orden": 2,
+  "lat": 19.49091,
+  "lon": -99.18627
+ },
+ {
+  "id": "6-ferreria-arena-ciudad-de-mexico",
+  "linea": "6",
+  "estacion": "ferreria-arena-ciudad-de-mexico",
+  "nombre": "Ferrería/Arena Ciudad de México",
+  "orden": 3,
+  "lat": 19.49067,
+  "lon": -99.17415
+ },
+ {
+  "id": "6-norte-45",
+  "linea": "6",
+  "estacion": "norte-45",
+  "nombre": "Norte 45",
+  "orden": 4,
+  "lat": 19.48867000000001,
+  "lon": -99.16299
+ },
+ {
+  "id": "6-vallejo",
+  "linea": "6",
+  "estacion": "vallejo",
+  "nombre": "Vallejo",
+  "orden": 5,
+  "lat": 19.48985,
+  "lon": -99.156
+ },
+ {
+  "id": "6-instituto-del-petroleo",
+  "linea": "6",
+  "estacion": "instituto-del-petroleo",
+  "nombre": "Instituto del Petróleo",
+  "orden": 6,
+  "lat": 19.49104,
+  "lon": -99.14813
+ },
+ {
+  "id": "6-lindavista",
+  "linea": "6",
+  "estacion": "lindavista",
+  "nombre": "Lindavista",
+  "orden": 7,
+  "lat": 19.48811,
+  "lon": -99.13507
+ },
+ {
+  "id": "6-deportivo-18-de-marzo",
+  "linea": "6",
+  "estacion": "deportivo-18-de-marzo",
+  "nombre": "Deportivo 18 de Marzo",
+  "orden": 8,
+  "lat": 19.48348,
+  "lon": -99.1253
+ },
+ {
+  "id": "6-la-villa-basilica",
+  "linea": "6",
+  "estacion": "la-villa-basilica",
+  "nombre": "La Villa-Basílica",
+  "orden": 9,
+  "lat": 19.48174,
+  "lon": -99.11837
+ },
+ {
+  "id": "6-martin-carrera",
+  "linea": "6",
+  "estacion": "martin-carrera",
+  "nombre": "Martín Carrera",
+  "orden": 10,
+  "lat": 19.48294,
+  "lon": -99.10748
+ },
+ {
+  "id": "7-el-rosario",
+  "linea": "7",
+  "estacion": "el-rosario",
+  "nombre": "El Rosario",
+  "orden": 0,
+  "lat": 19.50474,
+  "lon": -99.20012
+ },
+ {
+  "id": "7-aquiles-serdan",
+  "linea": "7",
+  "estacion": "aquiles-serdan",
+  "nombre": "Aquiles Serdán",
+  "orden": 1,
+  "lat": 19.49064,
+  "lon": -99.19535
+ },
+ {
+  "id": "7-camarones",
+  "linea": "7",
+  "estacion": "camarones",
+  "nombre": "Camarones",
+  "orden": 2,
+  "lat": 19.47911,
+  "lon": -99.19004
+ },
+ {
+  "id": "7-refineria",
+  "linea": "7",
+  "estacion": "refineria",
+  "nombre": "Refinería",
+  "orden": 3,
+  "lat": 19.46947,
+  "lon": -99.19051
+ },
+ {
+  "id": "7-tacuba",
+  "linea": "7",
+  "estacion": "tacuba",
+  "nombre": "Tacuba",
+  "orden": 4,
+  "lat": 19.45823,
+  "lon": -99.18717
+ },
+ {
+  "id": "7-san-joaquin",
+  "linea": "7",
+  "estacion": "san-joaquin",
+  "nombre": "San Joaquín",
+  "orden": 5,
+  "lat": 19.44501,
+  "lon": -99.19177
+ },
+ {
+  "id": "7-polanco",
+  "linea": "7",
+  "estacion": "polanco",
+  "nombre": "Polanco",
+  "orden": 6,
+  "lat": 19.43355,
+  "lon": -99.19093
+ },
+ {
+  "id": "7-auditorio",
+  "linea": "7",
+  "estacion": "auditorio",
+  "nombre": "Auditorio",
+  "orden": 7,
+  "lat": 19.42576,
+  "lon": -99.19203
+ },
+ {
+  "id": "7-constituyentes",
+  "linea": "7",
+  "estacion": "constituyentes",
+  "nombre": "Constituyentes",
+  "orden": 8,
+  "lat": 19.41177,
+  "lon": -99.19135
+ },
+ {
+  "id": "7-tacubaya",
+  "linea": "7",
+  "estacion": "tacubaya",
+  "nombre": "Tacubaya",
+  "orden": 9,
+  "lat": 19.40219,
+  "lon": -99.18675
+ },
+ {
+  "id": "7-san-pedro-de-los-pinos",
+  "linea": "7",
+  "estacion": "san-pedro-de-los-pinos",
+  "nombre": "San Pedro de los Pinos",
+  "orden": 10,
+  "lat": 19.39149,
+  "lon": -99.18581
+ },
+ {
+  "id": "7-san-antonio",
+  "linea": "7",
+  "estacion": "san-antonio",
+  "nombre": "San Antonio",
+  "orden": 11,
+  "lat": 19.38434,
+  "lon": -99.18661
+ },
+ {
+  "id": "7-mixcoac",
+  "linea": "7",
+  "estacion": "mixcoac",
+  "nombre": "Mixcoac",
+  "orden": 12,
+  "lat": 19.37626,
+  "lon": -99.18758
+ },
+ {
+  "id": "7-barranca-del-muerto",
+  "linea": "7",
+  "estacion": "barranca-del-muerto",
+  "nombre": "Barranca del Muerto",
+  "orden": 13,
+  "lat": 19.3615,
+  "lon": -99.18926
+ },
+ {
+  "id": "8-garibaldi-lagunilla",
+  "linea": "8",
+  "estacion": "garibaldi-lagunilla",
+  "nombre": "Garibaldi/Lagunilla",
+  "orden": 0,
+  "lat": 19.44400000000001,
+  "lon": -99.139
+ },
+ {
+  "id": "8-bellas-artes",
+  "linea": "8",
+  "estacion": "bellas-artes",
+  "nombre": "Bellas Artes",
+  "orden": 1,
+  "lat": 19.43701,
+  "lon": -99.14042
+ },
+ {
+  "id": "8-san-juan-de-letran",
+  "linea": "8",
+  "estacion": "san-juan-de-letran",
+  "nombre": "San Juan de Letrán",
+  "orden": 2,
+  "lat": 19.43158,
+  "lon": -99.14125
+ },
+ {
+  "id": "8-salto-del-agua",
+  "linea": "8",
+  "estacion": "salto-del-agua",
+  "nombre": "Salto del Agua",
+  "orden": 3,
+  "lat": 19.42772,
+  "lon": -99.14185
+ },
+ {
+  "id": "8-doctores",
+  "linea": "8",
+  "estacion": "doctores",
+  "nombre": "Doctores",
+  "orden": 4,
+  "lat": 19.42155,
+  "lon": -99.14319
+ },
+ {
+  "id": "8-obrera",
+  "linea": "8",
+  "estacion": "obrera",
+  "nombre": "Obrera",
+  "orden": 5,
+  "lat": 19.41324,
+  "lon": -99.14404
+ },
+ {
+  "id": "8-chabacano",
+  "linea": "8",
+  "estacion": "chabacano",
+  "nombre": "Chabacano",
+  "orden": 6,
+  "lat": 19.41021,
+  "lon": -99.13375
+ },
+ {
+  "id": "8-la-viga",
+  "linea": "8",
+  "estacion": "la-viga",
+  "nombre": "La Viga",
+  "orden": 7,
+  "lat": 19.40671,
+  "lon": -99.12627
+ },
+ {
+  "id": "8-santa-anita",
+  "linea": "8",
+  "estacion": "santa-anita",
+  "nombre": "Santa Anita",
+  "orden": 8,
+  "lat": 19.40412,
+  "lon": -99.12066
+ },
+ {
+  "id": "8-coyuya",
+  "linea": "8",
+  "estacion": "coyuya",
+  "nombre": "Coyuya",
+  "orden": 9,
+  "lat": 19.3983,
+  "lon": -99.11348
+ },
+ {
+  "id": "8-iztacalco",
+  "linea": "8",
+  "estacion": "iztacalco",
+  "nombre": "Iztacalco",
+  "orden": 10,
+  "lat": 19.38829,
+  "lon": -99.11211
+ },
+ {
+  "id": "8-apatlaco",
+  "linea": "8",
+  "estacion": "apatlaco",
+  "nombre": "Apatlaco",
+  "orden": 11,
+  "lat": 19.3791,
+  "lon": -99.10949
+ },
+ {
+  "id": "8-aculco",
+  "linea": "8",
+  "estacion": "aculco",
+  "nombre": "Aculco",
+  "orden": 12,
+  "lat": 19.37321,
+  "lon": -99.1077
+ },
+ {
+  "id": "8-escuadron-201",
+  "linea": "8",
+  "estacion": "escuadron-201",
+  "nombre": "Escuadrón 201",
+  "orden": 13,
+  "lat": 19.36484,
+  "lon": -99.10948
+ },
+ {
+  "id": "8-atlalilco",
+  "linea": "8",
+  "estacion": "atlalilco",
+  "nombre": "Atlalilco",
+  "orden": 14,
+  "lat": 19.35608,
+  "lon": -99.10131
+ },
+ {
+  "id": "8-iztapalapa",
+  "linea": "8",
+  "estacion": "iztapalapa",
+  "nombre": "Iztapalapa",
+  "orden": 15,
+  "lat": 19.35783,
+  "lon": -99.09345
+ },
+ {
+  "id": "8-cerro-de-la-estrella",
+  "linea": "8",
+  "estacion": "cerro-de-la-estrella",
+  "nombre": "Cerro de la Estrella",
+  "orden": 16,
+  "lat": 19.35605,
+  "lon": -99.08562
+ },
+ {
+  "id": "8-uam-i",
+  "linea": "8",
+  "estacion": "uam-i",
+  "nombre": "UAM-I",
+  "orden": 17,
+  "lat": 19.35106,
+  "lon": -99.07482
+ },
+ {
+  "id": "8-constitucion-de-1917",
+  "linea": "8",
+  "estacion": "constitucion-de-1917",
+  "nombre": "Constitución de 1917",
+  "orden": 18,
+  "lat": 19.34597,
+  "lon": -99.0638
+ },
+ {
+  "id": "9-tacubaya",
+  "linea": "9",
+  "estacion": "tacubaya",
+  "nombre": "Tacubaya",
+  "orden": 0,
+  "lat": 19.40146,
+  "lon": -99.18776
+ },
+ {
+  "id": "9-patriotismo",
+  "linea": "9",
+  "estacion": "patriotismo",
+  "nombre": "Patriotismo",
+  "orden": 1,
+  "lat": 19.40611,
+  "lon": -99.17892
+ },
+ {
+  "id": "9-chilpancingo",
+  "linea": "9",
+  "estacion": "chilpancingo",
+  "nombre": "Chilpancingo",
+  "orden": 2,
+  "lat": 19.40593,
+  "lon": -99.16852
+ },
+ {
+  "id": "9-centro-medico",
+  "linea": "9",
+  "estacion": "centro-medico",
+  "nombre": "Centro Médico",
+  "orden": 3,
+  "lat": 19.40656,
+  "lon": -99.15603
+ },
+ {
+  "id": "9-lazaro-cardenas",
+  "linea": "9",
+  "estacion": "lazaro-cardenas",
+  "nombre": "Lázaro Cárdenas",
+  "orden": 4,
+  "lat": 19.40722,
+  "lon": -99.14463
+ },
+ {
+  "id": "9-chabacano",
+  "linea": "9",
+  "estacion": "chabacano",
+  "nombre": "Chabacano",
+  "orden": 5,
+  "lat": 19.40851,
+  "lon": -99.13397
+ },
+ {
+  "id": "9-jamaica",
+  "linea": "9",
+  "estacion": "jamaica",
+  "nombre": "Jamaica",
+  "orden": 6,
+  "lat": 19.4091,
+  "lon": -99.12235
+ },
+ {
+  "id": "9-mixiuhca",
+  "linea": "9",
+  "estacion": "mixiuhca",
+  "nombre": "Mixiuhca",
+  "orden": 7,
+  "lat": 19.40837,
+  "lon": -99.11297
+ },
+ {
+  "id": "9-velodromo",
+  "linea": "9",
+  "estacion": "velodromo",
+  "nombre": "Velódromo",
+  "orden": 8,
+  "lat": 19.40854,
+  "lon": -99.10316
+ },
+ {
+  "id": "9-ciudad-deportiva",
+  "linea": "9",
+  "estacion": "ciudad-deportiva",
+  "nombre": "Ciudad Deportiva",
+  "orden": 9,
+  "lat": 19.40843,
+  "lon": -99.09125
+ },
+ {
+  "id": "9-puebla",
+  "linea": "9",
+  "estacion": "puebla",
+  "nombre": "Puebla",
+  "orden": 10,
+  "lat": 19.40719,
+  "lon": -99.08239
+ },
+ {
+  "id": "9-pantitlan",
+  "linea": "9",
+  "estacion": "pantitlan",
+  "nombre": "Pantitlán",
+  "orden": 11,
+  "lat": 19.41535,
+  "lon": -99.07221
+ },
+ {
+  "id": "A-pantitlan",
+  "linea": "A",
+  "estacion": "pantitlan",
+  "nombre": "Pantitlán",
+  "orden": 0,
+  "lat": 19.4153,
+  "lon": -99.07192
+ },
+ {
+  "id": "A-agricola-oriental",
+  "linea": "A",
+  "estacion": "agricola-oriental",
+  "nombre": "Agrícola Oriental",
+  "orden": 1,
+  "lat": 19.40462,
+  "lon": -99.06957
+ },
+ {
+  "id": "A-canal-de-san-juan",
+  "linea": "A",
+  "estacion": "canal-de-san-juan",
+  "nombre": "Canal de San Juan",
+  "orden": 2,
+  "lat": 19.39876,
+  "lon": -99.05942
+ },
+ {
+  "id": "A-tepalcates",
+  "linea": "A",
+  "estacion": "tepalcates",
+  "nombre": "Tepalcates",
+  "orden": 3,
+  "lat": 19.39128,
+  "lon": -99.04633
+ },
+ {
+  "id": "A-guelatao",
+  "linea": "A",
+  "estacion": "guelatao",
+  "nombre": "Guelatao",
+  "orden": 4,
+  "lat": 19.38515,
+  "lon": -99.03566
+ },
+ {
+  "id": "A-penon-viejo",
+  "linea": "A",
+  "estacion": "penon-viejo",
+  "nombre": "Peñón Viejo",
+  "orden": 5,
+  "lat": 19.37331,
+  "lon": -99.01705
+ },
+ {
+  "id": "A-acatitla",
+  "linea": "A",
+  "estacion": "acatitla",
+  "nombre": "Acatitla",
+  "orden": 6,
+  "lat": 19.36472,
+  "lon": -99.00567
+ },
+ {
+  "id": "A-santa-marta",
+  "linea": "A",
+  "estacion": "santa-marta",
+  "nombre": "Santa Marta",
+  "orden": 7,
+  "lat": 19.36031,
+  "lon": -98.99518
+ },
+ {
+  "id": "A-los-reyes",
+  "linea": "A",
+  "estacion": "los-reyes",
+  "nombre": "Los Reyes",
+  "orden": 8,
+  "lat": 19.35904,
+  "lon": -98.97687
+ },
+ {
+  "id": "A-la-paz",
+  "linea": "A",
+  "estacion": "la-paz",
+  "nombre": "La Paz",
+  "orden": 9,
+  "lat": 19.35056,
+  "lon": -98.96094
+ },
+ {
+  "id": "B-buenavista",
+  "linea": "B",
+  "estacion": "buenavista",
+  "nombre": "Buenavista",
+  "orden": 0,
+  "lat": 19.44619,
+  "lon": -99.15235
+ },
+ {
+  "id": "B-guerrero",
+  "linea": "B",
+  "estacion": "guerrero",
+  "nombre": "Guerrero",
+  "orden": 1,
+  "lat": 19.44514,
+  "lon": -99.14614
+ },
+ {
+  "id": "B-garibaldi-lagunilla",
+  "linea": "B",
+  "estacion": "garibaldi-lagunilla",
+  "nombre": "Garibaldi/Lagunilla",
+  "orden": 2,
+  "lat": 19.44389,
+  "lon": -99.13787
+ },
+ {
+  "id": "B-lagunilla",
+  "linea": "B",
+  "estacion": "lagunilla",
+  "nombre": "Lagunilla",
+  "orden": 3,
+  "lat": 19.44322,
+  "lon": -99.13023
+ },
+ {
+  "id": "B-tepito",
+  "linea": "B",
+  "estacion": "tepito",
+  "nombre": "Tepito",
+  "orden": 4,
+  "lat": 19.44279,
+  "lon": -99.12407
+ },
+ {
+  "id": "B-morelos",
+  "linea": "B",
+  "estacion": "morelos",
+  "nombre": "Morelos",
+  "orden": 5,
+  "lat": 19.43917,
+  "lon": -99.11957
+ },
+ {
+  "id": "B-san-lazaro",
+  "linea": "B",
+  "estacion": "san-lazaro",
+  "nombre": "San Lázaro",
+  "orden": 6,
+  "lat": 19.43237,
+  "lon": -99.11296
+ },
+ {
+  "id": "B-ricardo-flores-magon",
+  "linea": "B",
+  "estacion": "ricardo-flores-magon",
+  "nombre": "Ricardo Flores Magón",
+  "orden": 7,
+  "lat": 19.43657,
+  "lon": -99.10371
+ },
+ {
+  "id": "B-romero-rubio",
+  "linea": "B",
+  "estacion": "romero-rubio",
+  "nombre": "Romero Rubio",
+  "orden": 8,
+  "lat": 19.44084,
+  "lon": -99.0942
+ },
+ {
+  "id": "B-oceania",
+  "linea": "B",
+  "estacion": "oceania",
+  "nombre": "Oceanía",
+  "orden": 9,
+  "lat": 19.44569,
+  "lon": -99.08722
+ },
+ {
+  "id": "B-deportivo-oceania",
+  "linea": "B",
+  "estacion": "deportivo-oceania",
+  "nombre": "Deportivo Oceanía",
+  "orden": 10,
+  "lat": 19.45101,
+  "lon": -99.07933
+ },
+ {
+  "id": "B-bosque-de-aragon",
+  "linea": "B",
+  "estacion": "bosque-de-aragon",
+  "nombre": "Bosque de Aragón",
+  "orden": 11,
+  "lat": 19.45809,
+  "lon": -99.06929
+ },
+ {
+  "id": "B-villa-de-aragon",
+  "linea": "B",
+  "estacion": "villa-de-aragon",
+  "nombre": "Villa de Aragón",
+  "orden": 12,
+  "lat": 19.46167,
+  "lon": -99.06138
+ },
+ {
+  "id": "B-nezahualcoyotl",
+  "linea": "B",
+  "estacion": "nezahualcoyotl",
+  "nombre": "Nezahualcóyotl",
+  "orden": 13,
+  "lat": 19.47289,
+  "lon": -99.05461
+ },
+ {
+  "id": "B-impulsora",
+  "linea": "B",
+  "estacion": "impulsora",
+  "nombre": "Impulsora",
+  "orden": 14,
+  "lat": 19.48575,
+  "lon": -99.04896
+ },
+ {
+  "id": "B-rio-de-los-remedios",
+  "linea": "B",
+  "estacion": "rio-de-los-remedios",
+  "nombre": "Río de los Remedios",
+  "orden": 15,
+  "lat": 19.49069,
+  "lon": -99.04679
+ },
+ {
+  "id": "B-muzquiz",
+  "linea": "B",
+  "estacion": "muzquiz",
+  "nombre": "Múzquiz",
+  "orden": 16,
+  "lat": 19.50149,
+  "lon": -99.04207
+ },
+ {
+  "id": "B-ecatepec",
+  "linea": "B",
+  "estacion": "ecatepec",
+  "nombre": "Ecatepec",
+  "orden": 17,
+  "lat": 19.51513,
+  "lon": -99.03607
+ },
+ {
+  "id": "B-olimpica",
+  "linea": "B",
+  "estacion": "olimpica",
+  "nombre": "Olímpica",
+  "orden": 18,
+  "lat": 19.52135,
+  "lon": -99.03334
+ },
+ {
+  "id": "B-plaza-aragon",
+  "linea": "B",
+  "estacion": "plaza-aragon",
+  "nombre": "Plaza Aragón",
+  "orden": 19,
+  "lat": 19.52848,
+  "lon": -99.03018
+ },
+ {
+  "id": "B-ciudad-azteca",
+  "linea": "B",
+  "estacion": "ciudad-azteca",
+  "nombre": "Ciudad Azteca",
+  "orden": 20,
+  "lat": 19.53451,
+  "lon": -99.02751
+ },
+ {
+  "id": "12-mixcoac",
+  "linea": "12",
+  "estacion": "mixcoac",
+  "nombre": "Mixcoac",
+  "orden": 0,
+  "lat": 19.3757,
+  "lon": -99.18673
+ },
+ {
+  "id": "12-insurgentes-sur",
+  "linea": "12",
+  "estacion": "insurgentes-sur",
+  "nombre": "Insurgentes Sur",
+  "orden": 1,
+  "lat": 19.37355,
+  "lon": -99.17825
+ },
+ {
+  "id": "12-hospital-20-de-noviembre",
+  "linea": "12",
+  "estacion": "hospital-20-de-noviembre",
+  "nombre": "Hospital 20 de Noviembre",
+  "orden": 2,
+  "lat": 19.37201,
+  "lon": -99.17088
+ },
+ {
+  "id": "12-zapata",
+  "linea": "12",
+  "estacion": "zapata",
+  "nombre": "Zapata",
+  "orden": 3,
+  "lat": 19.37085,
+  "lon": -99.1656
+ },
+ {
+  "id": "12-parque-de-los-venados",
+  "linea": "12",
+  "estacion": "parque-de-los-venados",
+  "nombre": "Parque de los Venados",
+  "orden": 4,
+  "lat": 19.37066,
+  "lon": -99.15872
+ },
+ {
+  "id": "12-eje-central",
+  "linea": "12",
+  "estacion": "eje-central",
+  "nombre": "Eje Central",
+  "orden": 5,
+  "lat": 19.36134,
+  "lon": -99.15142
+ },
+ {
+  "id": "12-ermita",
+  "linea": "12",
+  "estacion": "ermita",
+  "nombre": "Ermita",
+  "orden": 6,
+  "lat": 19.359820000000006,
+  "lon": -99.14163
+ },
+ {
+  "id": "12-mexicaltzingo",
+  "linea": "12",
+  "estacion": "mexicaltzingo",
+  "nombre": "Mexicaltzingo",
+  "orden": 7,
+  "lat": 19.35776,
+  "lon": -99.12314
+ },
+ {
+  "id": "12-atlalilco",
+  "linea": "12",
+  "estacion": "atlalilco",
+  "nombre": "Atlalilco",
+  "orden": 8,
+  "lat": 19.35275,
+  "lon": -99.10624
+ },
+ {
+  "id": "12-culhuacan",
+  "linea": "12",
+  "estacion": "culhuacan",
+  "nombre": "Culhuacán",
+  "orden": 9,
+  "lat": 19.33685,
+  "lon": -99.10896
+ },
+ {
+  "id": "12-san-andres-tomatlan",
+  "linea": "12",
+  "estacion": "san-andres-tomatlan",
+  "nombre": "San Andrés Tomatlán",
+  "orden": 10,
+  "lat": 19.32815,
+  "lon": -99.10452
+ },
+ {
+  "id": "12-lomas-estrella",
+  "linea": "12",
+  "estacion": "lomas-estrella",
+  "nombre": "Lomas Estrella",
+  "orden": 11,
+  "lat": 19.32215,
+  "lon": -99.09575
+ },
+ {
+  "id": "12-calle-11",
+  "linea": "12",
+  "estacion": "calle-11",
+  "nombre": "Calle 11",
+  "orden": 12,
+  "lat": 19.32047,
+  "lon": -99.08587
+ },
+ {
+  "id": "12-periferico-oriente",
+  "linea": "12",
+  "estacion": "periferico-oriente",
+  "nombre": "Periférico Oriente",
+  "orden": 13,
+  "lat": 19.31761,
+  "lon": -99.07451
+ },
+ {
+  "id": "12-tezonco",
+  "linea": "12",
+  "estacion": "tezonco",
+  "nombre": "Tezonco",
+  "orden": 14,
+  "lat": 19.30631,
+  "lon": -99.06527
+ },
+ {
+  "id": "12-olivos",
+  "linea": "12",
+  "estacion": "olivos",
+  "nombre": "Olivos",
+  "orden": 15,
+  "lat": 19.30432,
+  "lon": -99.05951
+ },
+ {
+  "id": "12-nopalera",
+  "linea": "12",
+  "estacion": "nopalera",
+  "nombre": "Nopalera",
+  "orden": 16,
+  "lat": 19.29996,
+  "lon": -99.04599
+ },
+ {
+  "id": "12-zapotitlan",
+  "linea": "12",
+  "estacion": "zapotitlan",
+  "nombre": "Zapotitlán",
+  "orden": 17,
+  "lat": 19.29666,
+  "lon": -99.03431
+ },
+ {
+  "id": "12-tlaltenco",
+  "linea": "12",
+  "estacion": "tlaltenco",
+  "nombre": "Tlaltenco",
+  "orden": 18,
+  "lat": 19.29435,
+  "lon": -99.02403
+ },
+ {
+  "id": "12-tlahuac",
+  "linea": "12",
+  "estacion": "tlahuac",
+  "nombre": "Tláhuac",
+  "orden": 19,
+  "lat": 19.28602,
+  "lon": -99.0142
+ }
+]

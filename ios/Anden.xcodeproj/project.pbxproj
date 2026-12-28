@@ -1,0 +1,246 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+		FDE0BE544485B6F4F8B3B1E8 = {
+			isa = PBXBuildFile;
+			fileRef = ED3E5CE8D478AA6325679FCE;
+		};
+		EBE5CE26C62AA8B23F220D49 = {
+			isa = PBXBuildFile;
+			fileRef = E9C2B90A5DCA5D29F2BEC039;
+		};
+		41AE591A7CA600BFEE38BF53 = {
+			isa = PBXBuildFile;
+			fileRef = 0255BD562184832681E0B7C9;
+		};
+		0540480B4F58360E1E944A16 = {
+			isa = PBXBuildFile;
+			fileRef = 4EAE35F1B35977A00EBD8086;
+		};
+		ED3E5CE8D478AA6325679FCE = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.c.objc;
+			path = principal.m;
+			sourceTree = "<group>";
+		};
+		D6E3E7CBFD57CF62650AFAEA = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.c.h;
+			path = apple.h;
+			sourceTree = "<group>";
+		};
+		51570F093954B65F706F7C19 = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.xml;
+			path = Info.plist;
+			sourceTree = "<group>";
+		};
+		E9C2B90A5DCA5D29F2BEC039 = {
+			isa = PBXFileReference;
+			lastKnownFileType = folder.assetcatalog;
+			path = Assets.xcassets;
+			sourceTree = "<group>";
+		};
+		0255BD562184832681E0B7C9 = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.xml;
+			path = PrivacyInfo.xcprivacy;
+			sourceTree = "<group>";
+		};
+		4EAE35F1B35977A00EBD8086 = {
+			isa = PBXFileReference;
+			lastKnownFileType = folder;
+			path = www;
+			sourceTree = "<group>";
+		};
+		FD86124DB6CCFF3EB1553753 = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = Anden.app;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		9FBE2661C5E16CB142FAED9A = {
+			isa = PBXGroup;
+			children = (
+				ED3E5CE8D478AA6325679FCE,
+				D6E3E7CBFD57CF62650AFAEA,
+				51570F093954B65F706F7C19,
+				E9C2B90A5DCA5D29F2BEC039,
+				0255BD562184832681E0B7C9,
+				4EAE35F1B35977A00EBD8086,
+				068F80C7519D0528FB08E821,
+			);
+			sourceTree = "<group>";
+		};
+		068F80C7519D0528FB08E821 = {
+			isa = PBXGroup;
+			children = (
+				FD86124DB6CCFF3EB1553753,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		FB61758D0F0FDA4BA867C3D5 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FDE0BE544485B6F4F8B3B1E8,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		04FB5DF59766A9852E5DD2D0 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DDCF50C29294D4414F3F7C1B = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EBE5CE26C62AA8B23F220D49,
+				41AE591A7CA600BFEE38BF53,
+				0540480B4F58360E1E944A16,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CE604407B420B7DE3DF81516 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 763CB9EED0667DD55891785C;
+			buildPhases = (
+				FB61758D0F0FDA4BA867C3D5,
+				04FB5DF59766A9852E5DD2D0,
+				DDCF50C29294D4414F3F7C1B,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Anden;
+			productName = Anden;
+			productReference = FD86124DB6CCFF3EB1553753;
+			productType = "com.apple.product-type.application";
+		};
+		7B6581EE30595C57D6133265 = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 2600;
+			};
+			buildConfigurationList = 9CF5818B96093EF1FE686BF5;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = es;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				es,
+				Base,
+			);
+			mainGroup = 9FBE2661C5E16CB142FAED9A;
+			productRefGroup = 068F80C7519D0528FB08E821;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				CE604407B420B7DE3DF81516,
+			);
+		};
+		F30AB0E2A284549888D5E1BD = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = NO;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.4;
+				SDKROOT = iphoneos;
+				ONLY_ACTIVE_ARCH = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+			};
+			name = Debug;
+		};
+		F55116B210ACADF4B636002B = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = NO;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.4;
+				SDKROOT = iphoneos;
+				VALIDATE_PRODUCT = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+			};
+			name = Release;
+		};
+		9CF5818B96093EF1FE686BF5 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F30AB0E2A284549888D5E1BD,
+				F55116B210ACADF4B636002B,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		7A1CD5152199C61FAD311091 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 10000;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = mx.anden.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		D3EB0F3C7CA04E5C6C1F8543 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 10000;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = mx.anden.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		763CB9EED0667DD55891785C = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7A1CD5152199C61FAD311091,
+				D3EB0F3C7CA04E5C6C1F8543,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+	};
+	rootObject = 7B6581EE30595C57D6133265;
+}

@@ -1,0 +1,1143 @@
+{
+ "tramos": [
+  {
+   "de": "1-observatorio",
+   "a": "1-tacubaya",
+   "segundos": 170
+  },
+  {
+   "de": "1-tacubaya",
+   "a": "1-juanacatlan",
+   "segundos": 154
+  },
+  {
+   "de": "1-juanacatlan",
+   "a": "1-chapultepec",
+   "segundos": 132
+  },
+  {
+   "de": "1-chapultepec",
+   "a": "1-sevilla",
+   "segundos": 67
+  },
+  {
+   "de": "1-sevilla",
+   "a": "1-insurgentes",
+   "segundos": 99
+  },
+  {
+   "de": "1-insurgentes",
+   "a": "1-cuauhtemoc",
+   "segundos": 111
+  },
+  {
+   "de": "1-cuauhtemoc",
+   "a": "1-balderas",
+   "segundos": 65
+  },
+  {
+   "de": "1-balderas",
+   "a": "1-salto-del-agua",
+   "segundos": 76
+  },
+  {
+   "de": "1-salto-del-agua",
+   "a": "1-isabel-la-catolica",
+   "segundos": 69
+  },
+  {
+   "de": "1-isabel-la-catolica",
+   "a": "1-pino-suarez",
+   "segundos": 64
+  },
+  {
+   "de": "1-pino-suarez",
+   "a": "1-merced",
+   "segundos": 96
+  },
+  {
+   "de": "1-merced",
+   "a": "1-candelaria",
+   "segundos": 101
+  },
+  {
+   "de": "1-candelaria",
+   "a": "1-san-lazaro",
+   "segundos": 124
+  },
+  {
+   "de": "1-san-lazaro",
+   "a": "1-moctezuma",
+   "segundos": 71
+  },
+  {
+   "de": "1-moctezuma",
+   "a": "1-balbuena",
+   "segundos": 98
+  },
+  {
+   "de": "1-balbuena",
+   "a": "1-boulevard-puerto-aereo",
+   "segundos": 92
+  },
+  {
+   "de": "1-boulevard-puerto-aereo",
+   "a": "1-gomez-farias",
+   "segundos": 87
+  },
+  {
+   "de": "1-gomez-farias",
+   "a": "1-zaragoza",
+   "segundos": 114
+  },
+  {
+   "de": "1-zaragoza",
+   "a": "1-pantitlan",
+   "segundos": 168
+  },
+  {
+   "de": "2-cuatro-caminos",
+   "a": "2-panteones",
+   "segundos": 199
+  },
+  {
+   "de": "2-panteones",
+   "a": "2-tacuba",
+   "segundos": 175
+  },
+  {
+   "de": "2-tacuba",
+   "a": "2-cuitlahuac",
+   "segundos": 84
+  },
+  {
+   "de": "2-cuitlahuac",
+   "a": "2-popotla",
+   "segundos": 88
+  },
+  {
+   "de": "2-popotla",
+   "a": "2-colegio-militar",
+   "segundos": 63
+  },
+  {
+   "de": "2-colegio-militar",
+   "a": "2-normal",
+   "segundos": 80
+  },
+  {
+   "de": "2-normal",
+   "a": "2-san-cosme",
+   "segundos": 84
+  },
+  {
+   "de": "2-san-cosme",
+   "a": "2-revolucion",
+   "segundos": 82
+  },
+  {
+   "de": "2-revolucion",
+   "a": "2-hidalgo",
+   "segundos": 84
+  },
+  {
+   "de": "2-hidalgo",
+   "a": "2-bellas-artes",
+   "segundos": 67
+  },
+  {
+   "de": "2-bellas-artes",
+   "a": "2-allende",
+   "segundos": 56
+  },
+  {
+   "de": "2-allende",
+   "a": "2-zocalo-tenochtitlan",
+   "segundos": 83
+  },
+  {
+   "de": "2-zocalo-tenochtitlan",
+   "a": "2-pino-suarez",
+   "segundos": 100
+  },
+  {
+   "de": "2-pino-suarez",
+   "a": "2-san-antonio-abad",
+   "segundos": 108
+  },
+  {
+   "de": "2-san-antonio-abad",
+   "a": "2-chabacano",
+   "segundos": 85
+  },
+  {
+   "de": "2-chabacano",
+   "a": "2-viaducto",
+   "segundos": 103
+  },
+  {
+   "de": "2-viaducto",
+   "a": "2-xola",
+   "segundos": 70
+  },
+  {
+   "de": "2-xola",
+   "a": "2-villa-de-cortes",
+   "segundos": 95
+  },
+  {
+   "de": "2-villa-de-cortes",
+   "a": "2-nativitas",
+   "segundos": 93
+  },
+  {
+   "de": "2-nativitas",
+   "a": "2-portales",
+   "segundos": 126
+  },
+  {
+   "de": "2-portales",
+   "a": "2-ermita",
+   "segundos": 99
+  },
+  {
+   "de": "2-ermita",
+   "a": "2-general-anaya",
+   "segundos": 110
+  },
+  {
+   "de": "2-general-anaya",
+   "a": "2-tasquena",
+   "segundos": 167
+  },
+  {
+   "de": "3-indios-verdes",
+   "a": "3-deportivo-18-de-marzo",
+   "segundos": 145
+  },
+  {
+   "de": "3-deportivo-18-de-marzo",
+   "a": "3-potrero",
+   "segundos": 122
+  },
+  {
+   "de": "3-potrero",
+   "a": "3-la-raza",
+   "segundos": 133
+  },
+  {
+   "de": "3-la-raza",
+   "a": "3-tlatelolco",
+   "segundos": 179
+  },
+  {
+   "de": "3-tlatelolco",
+   "a": "3-guerrero",
+   "segundos": 128
+  },
+  {
+   "de": "3-guerrero",
+   "a": "3-hidalgo",
+   "segundos": 91
+  },
+  {
+   "de": "3-hidalgo",
+   "a": "3-juarez",
+   "segundos": 51
+  },
+  {
+   "de": "3-juarez",
+   "a": "3-balderas",
+   "segundos": 84
+  },
+  {
+   "de": "3-balderas",
+   "a": "3-ninos-heroes-poder-judicial-cdmx",
+   "segundos": 86
+  },
+  {
+   "de": "3-ninos-heroes-poder-judicial-cdmx",
+   "a": "3-hospital-general",
+   "segundos": 85
+  },
+  {
+   "de": "3-hospital-general",
+   "a": "3-centro-medico",
+   "segundos": 82
+  },
+  {
+   "de": "3-centro-medico",
+   "a": "3-etiopia-plaza-de-la-transparencia",
+   "segundos": 144
+  },
+  {
+   "de": "3-etiopia-plaza-de-la-transparencia",
+   "a": "3-eugenia",
+   "segundos": 119
+  },
+  {
+   "de": "3-eugenia",
+   "a": "3-division-del-norte",
+   "segundos": 89
+  },
+  {
+   "de": "3-division-del-norte",
+   "a": "3-zapata",
+   "segundos": 113
+  },
+  {
+   "de": "3-zapata",
+   "a": "3-coyoacan",
+   "segundos": 140
+  },
+  {
+   "de": "3-coyoacan",
+   "a": "3-viveros-derechos-humanos",
+   "segundos": 114
+  },
+  {
+   "de": "3-viveros-derechos-humanos",
+   "a": "3-miguel-angel-de-quevedo",
+   "segundos": 108
+  },
+  {
+   "de": "3-miguel-angel-de-quevedo",
+   "a": "3-copilco",
+   "segundos": 162
+  },
+  {
+   "de": "3-copilco",
+   "a": "3-universidad",
+   "segundos": 158
+  },
+  {
+   "de": "4-martin-carrera",
+   "a": "4-talisman",
+   "segundos": 129
+  },
+  {
+   "de": "4-talisman",
+   "a": "4-bondojito",
+   "segundos": 118
+  },
+  {
+   "de": "4-bondojito",
+   "a": "4-consulado",
+   "segundos": 77
+  },
+  {
+   "de": "4-consulado",
+   "a": "4-canal-del-norte",
+   "segundos": 105
+  },
+  {
+   "de": "4-canal-del-norte",
+   "a": "4-morelos",
+   "segundos": 107
+  },
+  {
+   "de": "4-morelos",
+   "a": "4-candelaria",
+   "segundos": 124
+  },
+  {
+   "de": "4-candelaria",
+   "a": "4-fray-servando",
+   "segundos": 81
+  },
+  {
+   "de": "4-fray-servando",
+   "a": "4-jamaica",
+   "segundos": 121
+  },
+  {
+   "de": "4-jamaica",
+   "a": "4-santa-anita",
+   "segundos": 90
+  },
+  {
+   "de": "5-politecnico",
+   "a": "5-instituto-del-petroleo",
+   "segundos": 135
+  },
+  {
+   "de": "5-instituto-del-petroleo",
+   "a": "5-autobuses-del-norte",
+   "segundos": 122
+  },
+  {
+   "de": "5-autobuses-del-norte",
+   "a": "5-la-raza",
+   "segundos": 114
+  },
+  {
+   "de": "5-la-raza",
+   "a": "5-misterios",
+   "segundos": 100
+  },
+  {
+   "de": "5-misterios",
+   "a": "5-valle-gomez",
+   "segundos": 124
+  },
+  {
+   "de": "5-valle-gomez",
+   "a": "5-consulado",
+   "segundos": 76
+  },
+  {
+   "de": "5-consulado",
+   "a": "5-eduardo-molina",
+   "segundos": 97
+  },
+  {
+   "de": "5-eduardo-molina",
+   "a": "5-aragon",
+   "segundos": 102
+  },
+  {
+   "de": "5-aragon",
+   "a": "5-oceania",
+   "segundos": 134
+  },
+  {
+   "de": "5-oceania",
+   "a": "5-terminal-aerea",
+   "segundos": 130
+  },
+  {
+   "de": "5-terminal-aerea",
+   "a": "5-hangares",
+   "segundos": 140
+  },
+  {
+   "de": "5-hangares",
+   "a": "5-pantitlan",
+   "segundos": 180
+  },
+  {
+   "de": "6-el-rosario",
+   "a": "6-tezozomoc",
+   "segundos": 131
+  },
+  {
+   "de": "6-tezozomoc",
+   "a": "6-uam-azcapotzalco",
+   "segundos": 105
+  },
+  {
+   "de": "6-uam-azcapotzalco",
+   "a": "6-ferreria-arena-ciudad-de-mexico",
+   "segundos": 122
+  },
+  {
+   "de": "6-ferreria-arena-ciudad-de-mexico",
+   "a": "6-norte-45",
+   "segundos": 115
+  },
+  {
+   "de": "6-norte-45",
+   "a": "6-vallejo",
+   "segundos": 78
+  },
+  {
+   "de": "6-vallejo",
+   "a": "6-instituto-del-petroleo",
+   "segundos": 84
+  },
+  {
+   "de": "6-instituto-del-petroleo",
+   "a": "6-lindavista",
+   "segundos": 132
+  },
+  {
+   "de": "6-lindavista",
+   "a": "6-deportivo-18-de-marzo",
+   "segundos": 109
+  },
+  {
+   "de": "6-deportivo-18-de-marzo",
+   "a": "6-la-villa-basilica",
+   "segundos": 70
+  },
+  {
+   "de": "6-la-villa-basilica",
+   "a": "6-martin-carrera",
+   "segundos": 117
+  },
+  {
+   "de": "7-el-rosario",
+   "a": "7-aquiles-serdan",
+   "segundos": 176
+  },
+  {
+   "de": "7-aquiles-serdan",
+   "a": "7-camarones",
+   "segundos": 146
+  },
+  {
+   "de": "7-camarones",
+   "a": "7-refineria",
+   "segundos": 104
+  },
+  {
+   "de": "7-refineria",
+   "a": "7-tacuba",
+   "segundos": 142
+  },
+  {
+   "de": "7-tacuba",
+   "a": "7-san-joaquin",
+   "segundos": 154
+  },
+  {
+   "de": "7-san-joaquin",
+   "a": "7-polanco",
+   "segundos": 128
+  },
+  {
+   "de": "7-polanco",
+   "a": "7-auditorio",
+   "segundos": 84
+  },
+  {
+   "de": "7-auditorio",
+   "a": "7-constituyentes",
+   "segundos": 161
+  },
+  {
+   "de": "7-constituyentes",
+   "a": "7-tacubaya",
+   "segundos": 113
+  },
+  {
+   "de": "7-tacubaya",
+   "a": "7-san-pedro-de-los-pinos",
+   "segundos": 121
+  },
+  {
+   "de": "7-san-pedro-de-los-pinos",
+   "a": "7-san-antonio",
+   "segundos": 77
+  },
+  {
+   "de": "7-san-antonio",
+   "a": "7-mixcoac",
+   "segundos": 87
+  },
+  {
+   "de": "7-mixcoac",
+   "a": "7-barranca-del-muerto",
+   "segundos": 160
+  },
+  {
+   "de": "8-garibaldi-lagunilla",
+   "a": "8-bellas-artes",
+   "segundos": 83
+  },
+  {
+   "de": "8-bellas-artes",
+   "a": "8-san-juan-de-letran",
+   "segundos": 63
+  },
+  {
+   "de": "8-san-juan-de-letran",
+   "a": "8-salto-del-agua",
+   "segundos": 45
+  },
+  {
+   "de": "8-salto-del-agua",
+   "a": "8-doctores",
+   "segundos": 73
+  },
+  {
+   "de": "8-doctores",
+   "a": "8-obrera",
+   "segundos": 97
+  },
+  {
+   "de": "8-obrera",
+   "a": "8-chabacano",
+   "segundos": 136
+  },
+  {
+   "de": "8-chabacano",
+   "a": "8-la-viga",
+   "segundos": 101
+  },
+  {
+   "de": "8-la-viga",
+   "a": "8-santa-anita",
+   "segundos": 82
+  },
+  {
+   "de": "8-santa-anita",
+   "a": "8-coyuya",
+   "segundos": 122
+  },
+  {
+   "de": "8-coyuya",
+   "a": "8-iztacalco",
+   "segundos": 120
+  },
+  {
+   "de": "8-iztacalco",
+   "a": "8-apatlaco",
+   "segundos": 111
+  },
+  {
+   "de": "8-apatlaco",
+   "a": "8-aculco",
+   "segundos": 71
+  },
+  {
+   "de": "8-aculco",
+   "a": "8-escuadron-201",
+   "segundos": 99
+  },
+  {
+   "de": "8-escuadron-201",
+   "a": "8-atlalilco",
+   "segundos": 198
+  },
+  {
+   "de": "8-atlalilco",
+   "a": "8-iztapalapa",
+   "segundos": 89
+  },
+  {
+   "de": "8-iztapalapa",
+   "a": "8-cerro-de-la-estrella",
+   "segundos": 96
+  },
+  {
+   "de": "8-cerro-de-la-estrella",
+   "a": "8-uam-i",
+   "segundos": 132
+  },
+  {
+   "de": "8-uam-i",
+   "a": "8-constitucion-de-1917",
+   "segundos": 135
+  },
+  {
+   "de": "9-tacubaya",
+   "a": "9-patriotismo",
+   "segundos": 148
+  },
+  {
+   "de": "9-patriotismo",
+   "a": "9-chilpancingo",
+   "segundos": 110
+  },
+  {
+   "de": "9-chilpancingo",
+   "a": "9-centro-medico",
+   "segundos": 140
+  },
+  {
+   "de": "9-centro-medico",
+   "a": "9-lazaro-cardenas",
+   "segundos": 121
+  },
+  {
+   "de": "9-lazaro-cardenas",
+   "a": "9-chabacano",
+   "segundos": 115
+  },
+  {
+   "de": "9-chabacano",
+   "a": "9-jamaica",
+   "segundos": 132
+  },
+  {
+   "de": "9-jamaica",
+   "a": "9-mixiuhca",
+   "segundos": 115
+  },
+  {
+   "de": "9-mixiuhca",
+   "a": "9-velodromo",
+   "segundos": 121
+  },
+  {
+   "de": "9-velodromo",
+   "a": "9-ciudad-deportiva",
+   "segundos": 140
+  },
+  {
+   "de": "9-ciudad-deportiva",
+   "a": "9-puebla",
+   "segundos": 110
+  },
+  {
+   "de": "9-puebla",
+   "a": "9-pantitlan",
+   "segundos": 148
+  },
+  {
+   "de": "A-pantitlan",
+   "a": "A-agricola-oriental",
+   "segundos": 153
+  },
+  {
+   "de": "A-agricola-oriental",
+   "a": "A-canal-de-san-juan",
+   "segundos": 123
+  },
+  {
+   "de": "A-canal-de-san-juan",
+   "a": "A-tepalcates",
+   "segundos": 159
+  },
+  {
+   "de": "A-tepalcates",
+   "a": "A-guelatao",
+   "segundos": 129
+  },
+  {
+   "de": "A-guelatao",
+   "a": "A-penon-viejo",
+   "segundos": 233
+  },
+  {
+   "de": "A-penon-viejo",
+   "a": "A-acatitla",
+   "segundos": 151
+  },
+  {
+   "de": "A-acatitla",
+   "a": "A-santa-marta",
+   "segundos": 123
+  },
+  {
+   "de": "A-santa-marta",
+   "a": "A-los-reyes",
+   "segundos": 191
+  },
+  {
+   "de": "A-los-reyes",
+   "a": "A-la-paz",
+   "segundos": 208
+  },
+  {
+   "de": "B-buenavista",
+   "a": "B-guerrero",
+   "segundos": 75
+  },
+  {
+   "de": "B-guerrero",
+   "a": "B-garibaldi-lagunilla",
+   "segundos": 100
+  },
+  {
+   "de": "B-garibaldi-lagunilla",
+   "a": "B-lagunilla",
+   "segundos": 91
+  },
+  {
+   "de": "B-lagunilla",
+   "a": "B-tepito",
+   "segundos": 73
+  },
+  {
+   "de": "B-tepito",
+   "a": "B-morelos",
+   "segundos": 73
+  },
+  {
+   "de": "B-morelos",
+   "a": "B-san-lazaro",
+   "segundos": 158
+  },
+  {
+   "de": "B-san-lazaro",
+   "a": "B-ricardo-flores-magon",
+   "segundos": 122
+  },
+  {
+   "de": "B-ricardo-flores-magon",
+   "a": "B-romero-rubio",
+   "segundos": 125
+  },
+  {
+   "de": "B-romero-rubio",
+   "a": "B-oceania",
+   "segundos": 103
+  },
+  {
+   "de": "B-oceania",
+   "a": "B-deportivo-oceania",
+   "segundos": 116
+  },
+  {
+   "de": "B-deportivo-oceania",
+   "a": "B-bosque-de-aragon",
+   "segundos": 149
+  },
+  {
+   "de": "B-bosque-de-aragon",
+   "a": "B-villa-de-aragon",
+   "segundos": 106
+  },
+  {
+   "de": "B-villa-de-aragon",
+   "a": "B-nezahualcoyotl",
+   "segundos": 169
+  },
+  {
+   "de": "B-nezahualcoyotl",
+   "a": "B-impulsora",
+   "segundos": 175
+  },
+  {
+   "de": "B-impulsora",
+   "a": "B-rio-de-los-remedios",
+   "segundos": 67
+  },
+  {
+   "de": "B-rio-de-los-remedios",
+   "a": "B-muzquiz",
+   "segundos": 147
+  },
+  {
+   "de": "B-muzquiz",
+   "a": "B-ecatepec",
+   "segundos": 186
+  },
+  {
+   "de": "B-ecatepec",
+   "a": "B-olimpica",
+   "segundos": 85
+  },
+  {
+   "de": "B-olimpica",
+   "a": "B-plaza-aragon",
+   "segundos": 97
+  },
+  {
+   "de": "B-plaza-aragon",
+   "a": "B-ciudad-azteca",
+   "segundos": 82
+  },
+  {
+   "de": "12-mixcoac",
+   "a": "12-insurgentes-sur",
+   "segundos": 125
+  },
+  {
+   "de": "12-insurgentes-sur",
+   "a": "12-hospital-20-de-noviembre",
+   "segundos": 108
+  },
+  {
+   "de": "12-hospital-20-de-noviembre",
+   "a": "12-zapata",
+   "segundos": 77
+  },
+  {
+   "de": "12-zapata",
+   "a": "12-parque-de-los-venados",
+   "segundos": 100
+  },
+  {
+   "de": "12-parque-de-los-venados",
+   "a": "12-eje-central",
+   "segundos": 198
+  },
+  {
+   "de": "12-eje-central",
+   "a": "12-ermita",
+   "segundos": 142
+  },
+  {
+   "de": "12-ermita",
+   "a": "12-mexicaltzingo",
+   "segundos": 266
+  },
+  {
+   "de": "12-mexicaltzingo",
+   "a": "12-atlalilco",
+   "segundos": 287
+  },
+  {
+   "de": "12-atlalilco",
+   "a": "12-culhuacan",
+   "segundos": 243
+  },
+  {
+   "de": "12-culhuacan",
+   "a": "12-san-andres-tomatlan",
+   "segundos": 156
+  },
+  {
+   "de": "12-san-andres-tomatlan",
+   "a": "12-lomas-estrella",
+   "segundos": 165
+  },
+  {
+   "de": "12-lomas-estrella",
+   "a": "12-calle-11",
+   "segundos": 143
+  },
+  {
+   "de": "12-calle-11",
+   "a": "12-periferico-oriente",
+   "segundos": 171
+  },
+  {
+   "de": "12-periferico-oriente",
+   "a": "12-tezonco",
+   "segundos": 231
+  },
+  {
+   "de": "12-tezonco",
+   "a": "12-olivos",
+   "segundos": 87
+  },
+  {
+   "de": "12-olivos",
+   "a": "12-nopalera",
+   "segundos": 206
+  },
+  {
+   "de": "12-nopalera",
+   "a": "12-zapotitlan",
+   "segundos": 193
+  },
+  {
+   "de": "12-zapotitlan",
+   "a": "12-tlaltenco",
+   "segundos": 173
+  },
+  {
+   "de": "12-tlaltenco",
+   "a": "12-tlahuac",
+   "segundos": 197
+  }
+ ],
+ "transbordos": [
+  {
+   "de": "1-tacubaya",
+   "a": "7-tacubaya",
+   "segundos": 300,
+   "estimado": true
+  },
+  {
+   "de": "1-tacubaya",
+   "a": "9-tacubaya",
+   "segundos": 300,
+   "estimado": true
+  },
+  {
+   "de": "7-tacubaya",
+   "a": "9-tacubaya",
+   "segundos": 300,
+   "estimado": true
+  },
+  {
+   "de": "1-balderas",
+   "a": "3-balderas",
+   "segundos": 300,
+   "estimado": true
+  },
+  {
+   "de": "1-salto-del-agua",
+   "a": "8-salto-del-agua",
+   "segundos": 300,
+   "estimado": true
+  },
+  {
+   "de": "1-pino-suarez",
+   "a": "2-pino-suarez",
+   "segundos": 300,
+   "estimado": true
+  },
+  {
+   "de": "1-candelaria",
+   "a": "4-candelaria",
+   "segundos": 300,
+   "estimado": true
+  },
+  {
+   "de": "1-san-lazaro",
+   "a": "B-san-lazaro",
+   "segundos": 300,
+   "estimado": true
+  },
+  {
+   "de": "1-pantitlan",
+   "a": "5-pantitlan",
+   "segundos": 300,
+   "estimado": true
+  },
+  {
+   "de": "1-pantitlan",
+   "a": "9-pantitlan",
+   "segundos": 300,
+   "estimado": true
+  },
+  {
+   "de": "1-pantitlan",
+   "a": "A-pantitlan",
+   "segundos": 300,
+   "estimado": true
+  },
+  {
+   "de": "5-pantitlan",
+   "a": "9-pantitlan",
+   "segundos": 300,
+   "estimado": true
+  },
+  {
+   "de": "5-pantitlan",
+   "a": "A-pantitlan",
+   "segundos": 300,
+   "estimado": true
+  },
+  {
+   "de": "9-pantitlan",
+   "a": "A-pantitlan",
+   "segundos": 300,
+   "estimado": true
+  },
+  {
+   "de": "2-tacuba",
+   "a": "7-tacuba",
+   "segundos": 300,
+   "estimado": true
+  },
+  {
+   "de": "2-hidalgo",
+   "a": "3-hidalgo",
+   "segundos": 300,
+   "estimado": true
+  },
+  {
+   "de": "2-bellas-artes",
+   "a": "8-bellas-artes",
+   "segundos": 300,
+   "estimado": true
+  },
+  {
+   "de": "2-chabacano",
+   "a": "8-chabacano",
+   "segundos": 300,
+   "estimado": true
+  },
+  {
+   "de": "2-chabacano",
+   "a": "9-chabacano",
+   "segundos": 300,
+   "estimado": true
+  },
+  {
+   "de": "8-chabacano",
+   "a": "9-chabacano",
+   "segundos": 300,
+   "estimado": true
+  },
+  {
+   "de": "2-ermita",
+   "a": "12-ermita",
+   "segundos": 300,
+   "estimado": true
+  },
+  {
+   "de": "3-deportivo-18-de-marzo",
+   "a": "6-deportivo-18-de-marzo",
+   "segundos": 300,
+   "estimado": true
+  },
+  {
+   "de": "3-la-raza",
+   "a": "5-la-raza",
+   "segundos": 300,
+   "estimado": true
+  },
+  {
+   "de": "3-guerrero",
+   "a": "B-guerrero",
+   "segundos": 300,
+   "estimado": true
+  },
+  {
+   "de": "3-centro-medico",
+   "a": "9-centro-medico",
+   "segundos": 300,
+   "estimado": true
+  },
+  {
+   "de": "3-zapata",
+   "a": "12-zapata",
+   "segundos": 300,
+   "estimado": true
+  },
+  {
+   "de": "4-martin-carrera",
+   "a": "6-martin-carrera",
+   "segundos": 300,
+   "estimado": true
+  },
+  {
+   "de": "4-consulado",
+   "a": "5-consulado",
+   "segundos": 300,
+   "estimado": true
+  },
+  {
+   "de": "4-morelos",
+   "a": "B-morelos",
+   "segundos": 300,
+   "estimado": true
+  },
+  {
+   "de": "4-jamaica",
+   "a": "9-jamaica",
+   "segundos": 300,
+   "estimado": true
+  },
+  {
+   "de": "4-santa-anita",
+   "a": "8-santa-anita",
+   "segundos": 300,
+   "estimado": true
+  },
+  {
+   "de": "5-instituto-del-petroleo",
+   "a": "6-instituto-del-petroleo",
+   "segundos": 300,
+   "estimado": true
+  },
+  {
+   "de": "5-oceania",
+   "a": "B-oceania",
+   "segundos": 300,
+   "estimado": true
+  },
+  {
+   "de": "6-el-rosario",
+   "a": "7-el-rosario",
+   "segundos": 300,
+   "estimado": true
+  },
+  {
+   "de": "7-mixcoac",
+   "a": "12-mixcoac",
+   "segundos": 300,
+   "estimado": true
+  },
+  {
+   "de": "8-garibaldi-lagunilla",
+   "a": "B-garibaldi-lagunilla",
+   "segundos": 300,
+   "estimado": true
+  },
+  {
+   "de": "8-atlalilco",
+   "a": "12-atlalilco",
+   "segundos": 600,
+   "estimado": true
+  }
+ ]
+}

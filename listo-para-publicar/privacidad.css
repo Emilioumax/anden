@@ -1,0 +1,3 @@
+body { margin: 0 auto; max-width: 40rem; padding: 1.5rem 1.25rem 3rem; font: 1.0625rem/1.55 system-ui, sans-serif; color: #10182f; background: #fff; }
+h1 { font-size: 1.75rem; line-height: 1.15; } h2 { font-size: 1.2rem; margin: 1.75rem 0 .25rem; } p { margin: .5rem 0; } a { color: #2b3ff2; }
+@media (prefers-color-scheme: dark) { body { color: #eef1fb; background: #0c1226; } a { color: #a9b3ff; } }
