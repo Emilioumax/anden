@@ -85,7 +85,7 @@ static BOOL propia(NSURL *url) { return url && [[url scheme] isEqualToString:@"a
     if (!sinBarra) [barra setFrame:CGRectMake(0, b.size.height - alto, b.size.width, alto)];
     [web setFrame:CGRectMake(s.left, s.top, b.size.width - s.left - s.right, b.size.height - s.top - alto)];
 }
-- (NSInteger)preferredStatusBarStyle { return oscuro ? 1 : 3; }
+- (UIStatusBarStyle)preferredStatusBarStyle { return oscuro ? 1 : 3; }
 - (void)tabBar:(UITabBar *)t didSelectItem:(UITabBarItem *)b { NSInteger n = [b tag]; if (n >= 0 && n < CUANTAS) [self ir:SECCIONES[n]]; }
 
 // Órdenes de src/nativo.js. Solo se atienden si vienen de la propia app.

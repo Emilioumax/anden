@@ -56,7 +56,8 @@ __attribute__((objc_root_class)) @interface NSObject { Class isa; }
 @interface UITabBarItem : NSObject - (id)initWithTitle:(NSString *)t image:(UIImage *)i tag:(NSInteger)n; - (NSInteger)tag; - (void)setBadgeValue:(NSString *)v; @end
 @interface UITabBar : UIView - (void)setItems:(NSArray *)b; - (NSArray *)items; - (void)setSelectedItem:(UITabBarItem *)b; - (void)setDelegate:(id)d; @end
 @interface UIPopoverPresentationController : NSObject - (void)setSourceView:(UIView *)v; - (void)setSourceRect:(CGRect)r; @end
-@interface UIViewController : UIResponder - (UIView *)view; - (void)viewDidLoad; - (void)viewDidLayoutSubviews; - (NSInteger)preferredStatusBarStyle; - (void)setNeedsStatusBarAppearanceUpdate; - (UIViewController *)presentedViewController; - (void)presentViewController:(UIViewController *)c animated:(BOOL)a completion:(void (^)(void))h; - (UIPopoverPresentationController *)popoverPresentationController; @end
+typedef NSInteger UIStatusBarStyle;
+@interface UIViewController : UIResponder - (UIView *)view; - (void)viewDidLoad; - (void)viewDidLayoutSubviews; - (UIStatusBarStyle)preferredStatusBarStyle; - (void)setNeedsStatusBarAppearanceUpdate; - (UIViewController *)presentedViewController; - (void)presentViewController:(UIViewController *)c animated:(BOOL)a completion:(void (^)(void))h; - (UIPopoverPresentationController *)popoverPresentationController; @end
 @interface UIActivityViewController : UIViewController - (id)initWithActivityItems:(NSArray *)a applicationActivities:(NSArray *)b; @end
 @interface UIScene : UIResponder @end
 @interface UIWindowScene : UIScene @end

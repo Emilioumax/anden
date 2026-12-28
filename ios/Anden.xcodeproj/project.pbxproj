@@ -73,6 +73,7 @@
 				E9C2B90A5DCA5D29F2BEC039,
 				0255BD562184832681E0B7C9,
 				4EAE35F1B35977A00EBD8086,
+				19FE3695CC1F139A7C710041,
 				068F80C7519D0528FB08E821,
 			);
 			sourceTree = "<group>";
@@ -81,6 +82,7 @@
 			isa = PBXGroup;
 			children = (
 				FD86124DB6CCFF3EB1553753,
+				CB1908F605A98DEEE45671B5,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -132,6 +134,11 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 2600;
+				TargetAttributes = {
+					C2548CE283745FE94FCAC01B = {
+						TestTargetID = CE604407B420B7DE3DF81516;
+					};
+				};
 			};
 			buildConfigurationList = 9CF5818B96093EF1FE686BF5;
 			compatibilityVersion = "Xcode 14.0";
@@ -147,7 +154,62 @@
 			projectRoot = "";
 			targets = (
 				CE604407B420B7DE3DF81516,
+				C2548CE283745FE94FCAC01B,
 			);
+		};
+		19FE3695CC1F139A7C710041 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.c.objc;
+			name = toques.m;
+			path = pruebas/toques.m;
+			sourceTree = "<group>";
+		};
+		CA2D4B80A38EDDC5B7851D13 = {
+			isa = PBXBuildFile;
+			fileRef = 19FE3695CC1F139A7C710041;
+		};
+		CB1908F605A98DEEE45671B5 = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.cfbundle;
+			includeInIndex = 0;
+			path = Pruebas.xctest;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		38E218202FF88BF10F92F724 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CA2D4B80A38EDDC5B7851D13,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		373FC283B674F863CD241A21 = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 7B6581EE30595C57D6133265;
+			proxyType = 1;
+			remoteGlobalIDString = CE604407B420B7DE3DF81516;
+			remoteInfo = Anden;
+		};
+		4416400AD27AC0A8C055D7C8 = {
+			isa = PBXTargetDependency;
+			target = CE604407B420B7DE3DF81516;
+			targetProxy = 373FC283B674F863CD241A21;
+		};
+		C2548CE283745FE94FCAC01B = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 01DE200A72C3B1871F802608;
+			buildPhases = (
+				38E218202FF88BF10F92F724,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				4416400AD27AC0A8C055D7C8,
+			);
+			name = Pruebas;
+			productName = Pruebas;
+			productReference = CB1908F605A98DEEE45671B5;
+			productType = "com.apple.product-type.bundle.ui-testing";
 		};
 		F30AB0E2A284549888D5E1BD = {
 			isa = XCBuildConfiguration;
@@ -237,6 +299,39 @@
 			buildConfigurations = (
 				7A1CD5152199C61FAD311091,
 				D3EB0F3C7CA04E5C6C1F8543,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		ADEE02C411089A8085F4835D = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = mx.anden.app.pruebas;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Anden;
+			};
+			name = Debug;
+		};
+		447A1DE9F966D6AD7EF373A7 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = mx.anden.app.pruebas;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Anden;
+			};
+			name = Release;
+		};
+		01DE200A72C3B1871F802608 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				ADEE02C411089A8085F4835D,
+				447A1DE9F966D6AD7EF373A7,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
