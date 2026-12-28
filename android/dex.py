@@ -36,7 +36,8 @@ def firma(d):
         while a[k] == '[': k += 1
         k = a.index(';', k) + 1 if a[k] == 'L' else k + 1
         ps.append(a[:k]); a = a[k:]
-    assert not {'J', 'D'} & set(ps + [r]); return ps, r
+    return ps, r
+mide = lambda ps: sum(2 if t in ('J', 'D') else 1 for t in ps)   # long y double ocupan dos registros
 corta = lambda t: 'L' if t[0] in 'L[' else t
 uleb = lambda n: bytes([n]) if n < 128 else bytes([n & 127 | 128]) + uleb(n >> 7)
 def sleb(n):
@@ -50,7 +51,7 @@ def traducir(k, acceso, d, code):
     """Devuelve (registros, entradas, salidas, instrucciones, intentos). Las instrucciones guardan símbolos hasta conocer los índices."""
     pila_max, loc_max, largo = struct.unpack_from('>HHI', code, 0); b = code[8:8+largo]; p = 8 + largo
     ne = struct.unpack_from('>H', code, p)[0]; tabla = [struct.unpack_from('>HHHH', code, p + 2 + 8*i) for i in range(ne)]
-    ps, _ = firma(d); entradas = len(ps) + (0 if acceso & 8 else 1); libres = loc_max - entradas; total = libres + pila_max + entradas
+    ps, _ = firma(d); assert mide(ps) == len(ps); entradas = len(ps) + (0 if acceso & 8 else 1); libres = loc_max - entradas; total = libres + pila_max + entradas
     L = lambda i: total - entradas + i if i < entradas else i - entradas
     P = lambda i: libres + i
     assert total <= 256
@@ -70,6 +71,8 @@ def traducir(k, acceso, d, code):
             if o == 0: out = [('w', 0)]
             elif o == 1: out = const(P(h), 0); q.append('A')
             elif 2 <= o <= 8: out = const(P(h), o - 3); q.append('I')
+            elif o == 9: out = [('w', 0x16 | P(h) << 8), ('w', 0)]; q += ['J', 'j']
+            elif o == 0xb: out = const(P(h), 0); q.append('I')   # float 0
             elif o == 0x10: out = const(P(h), struct.unpack_from('b', b, pc+1)[0]); q.append('I'); n = 2
             elif o == 0x11: out = const(P(h), s2(pc+1)); q.append('I'); n = 3
             elif o in (0x12, 0x13):
@@ -104,12 +107,13 @@ def traducir(k, acceso, d, code):
                 if o == 0xb2: out = [('w', 0x60 + suf | P(h) << 8), ('f', f)]; q.append('A' if suf == 2 else 'I')
                 else: out = [('w', 0x67 + suf | P(h-1) << 8), ('f', f)]; q.pop()
             elif 0xb6 <= o <= 0xb9:
-                m = k.ref(u2(pc+1)); a, r = firma(m[2]); na = len(a) + (o != 0xb8); n = 5 if o == 0xb9 else 3
+                m = k.ref(u2(pc+1)); a, r = firma(m[2]); na = mide(a) + (o != 0xb8); n = 5 if o == 0xb9 else 3
                 privado = m[0] == desc(k.nombre) and any(x[1] == m[1] and x[2] == m[2] and x[0] & 2 for x in k.metodos)
                 op = {0xb6: 0x74, 0xb8: 0x77, 0xb9: 0x78}.get(o) or (0x76 if m[1] == '<init>' or privado else 0x75)
                 out = [('w', op | na << 8), ('m', m), ('w', P(h - na) if na else 0)]; maxsal = max(maxsal, na)
                 if na: q[-na:] = []
-                if r != 'V': t = 'A' if r[0] in 'L[' else 'I'; out.append(('w', (0x0c if t == 'A' else 0x0a) | P(len(q)) << 8)); q.append(t)
+                if r in ('J', 'D'): out.append(('w', 0x0b | P(len(q)) << 8)); q += [r, r.lower()]
+                elif r != 'V': t = 'A' if r[0] in 'L[' else 'I'; out.append(('w', (0x0c if t == 'A' else 0x0a) | P(len(q)) << 8)); q.append(t)
             elif o == 0xbb: out = [('w', 0x22 | P(h) << 8), ('t', desc(k.clase(u2(pc+1))))]; q.append('A'); n = 3
             elif o in (0xbc, 0xbd):
                 t = '[B' if o == 0xbc else '[' + desc(k.clase(u2(pc+1))); assert o == 0xbd or u1(pc+1) == 8; x, = cuatro(P(h-1)); out = [('w', 0x23 | x << 8 | x << 12), ('t', t)]; q[-1] = 'A'; n = 2 if o == 0xbc else 3

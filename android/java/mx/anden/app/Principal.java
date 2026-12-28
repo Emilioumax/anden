@@ -7,7 +7,6 @@ import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
 import android.view.Window;
-import android.webkit.GeolocationPermissions;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 
@@ -18,8 +17,7 @@ public class Principal extends Activity {
     WebView web;
     Marco marco;
     boolean lista; // la página ya respondió
-    GeolocationPermissions.Callback pendiente;
-    String origen;
+    final Ubicador ubicador = new Ubicador(this);
 
     @Override protected void onCreate(Bundle estado) {
         super.onCreate(estado);
@@ -31,6 +29,7 @@ public class Principal extends Activity {
         s.setAllowFileAccess(false);
         s.setAllowContentAccess(false);
         s.setSaveFormData(false);
+        s.setGeolocationEnabled(false); // la ubicación la pide Ubicador, no la página
         s.setCacheMode(2); // sin caché: todo viene en el APK
         s.setBlockNetworkLoads(true); // además, la app no tiene permiso de internet
         WebView.setWebContentsDebuggingEnabled(false);
@@ -88,24 +87,23 @@ public class Principal extends Activity {
         startActivity(Intent.createChooser(i, null));
     }
 
-    void pedirUbicacion(String sitio, GeolocationPermissions.Callback respuesta) {
-        if (checkSelfPermission("android.permission.ACCESS_COARSE_LOCATION") == 0) {
-            respuesta.invoke(sitio, true, false);
-            return;
-        }
-        if (pendiente != null) pendiente.invoke(origen, false, false); // una petición a la vez
-        origen = sitio;
-        pendiente = respuesta;
+    void ubicar() {
+        if (checkSelfPermission("android.permission.ACCESS_COARSE_LOCATION") == 0) ubicador.pedir();
         // La versión de Google Play solo declara la aproximada: ahí el sistema niega la otra sin preguntar
-        requestPermissions(new String[] {"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, 7);
+        else requestPermissions(new String[] {"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, 7);
     }
 
     @Override public void onRequestPermissionsResult(int codigo, String[] permisos, int[] respuestas) {
-        if (codigo != 7 || pendiente == null) return;
+        if (codigo != 7) return;
         boolean si = false;
         for (int i = 0; i < respuestas.length; i++) if (respuestas[i] == 0) si = true;
-        pendiente.invoke(origen, si, false);
-        pendiente = null;
+        if (si) ubicador.pedir();
+        else ubicador.negar();
+    }
+
+    @Override protected void onStop() { // fuera de la app no se usa la ubicación
+        ubicador.detener();
+        super.onStop();
     }
 
     void atras() {

@@ -47,8 +47,8 @@ ty = lambda i: st(U('<I', x, to + 4*i)[0])
 def proto(i): _, r, a = U('<3I', x, po + 12*i); return [ty(k) for k in U(f"<{U('<I', x, a)[0]}H", x, a + 4)] if a else [], ty(r)
 met = lambda i: (lambda c, p, n: (ty(c), st(n), *proto(p)))(*U('<HHI', x, mo + 8*i)); cam = lambda i: (lambda c, t, n: (ty(c), st(n), ty(t)))(*U('<HHI', x, fo + 8*i))
 for n, f_ in ((ns, st), (nt, ty)): v = [f_(i) for i in range(n)]; assert v == sorted(set(v), key=lambda s: s.encode('utf-16-be'))
-TAM = {**{o: 1 for o in (0, 0x0a, 0x0c, 0x0d, 0x0e, 0x0f, 0x11, 0x21, 0x27)}, **{o: 2 for o in (0x02, 0x08, 0x13, 0x1a, 0x1f, 0x22, 0x23, 0x29, 0x44, 0x4d, 0x95, 0x96, 0xd8, *range(0x32, 0x3e), *range(0x52, 0x6e))}, 0x14: 3, **{o: 3 for o in range(0x74, 0x79)}}
-OBJ = lambda t: t not in ('I', 'Z', '0')
+TAM = {**{o: 1 for o in (0, 0x0a, 0x0c, 0x0d, 0x0e, 0x0f, 0x11, 0x21, 0x27)}, **{o: 2 for o in (0x02, 0x08, 0x13, 0x1a, 0x1f, 0x22, 0x23, 0x29, 0x44, 0x4d, 0x95, 0x96, 0xd8, *range(0x32, 0x3e), *range(0x52, 0x6e))}, 0x14: 3, 0x0b: 1, 0x16: 2, **{o: 3 for o in range(0x74, 0x79)}}
+OBJ = lambda t: t not in ('I', 'Z', '0', 'F', 'J', 'D', 'j', 'd')   # las minúsculas son la segunda mitad de long y double
 def revisar(quien, est, off, params, ret):
     reg, ent, sale, ti, _, n = U('<HHHHII', x, off); w = U(f'<{n}H', x, off + 16); r0 = [None] * reg; r0[reg - ent:] = params; assert len(params) == ent
     man = []; tp = off + 16 + 2*n + (n % 2) * 2
@@ -72,7 +72,7 @@ def revisar(quien, est, off, params, ret):
                 if a <= pc < c: pend.append((h, r, ('exc', t)))
             u = lambda k: (r[k] if r[k] else (_ for _ in ()).throw(AssertionError((quien, pc, hex(o), 'registro sin valor', k))))
             def obj(k): assert OBJ(u(k)) or r[k] == '0', (quien, pc, k, r[k]); return r[k]
-            def ent_(k): assert not OBJ(u(k)), (quien, pc, k, r[k])
+            def ent_(k): assert not OBJ(u(k)) and r[k] not in 'JDjd', (quien, pc, k, r[k])
             sj = lambda v: v - 65536 if v > 32767 else v
             if o == 0x0e: assert ret == 'V'; break
             if o == 0x0f: ent_(A); assert ret in 'IZ'; break
@@ -83,6 +83,7 @@ def revisar(quien, est, off, params, ret):
             elif o == 0x02: ent_(w[pc+1]); r[A] = r[w[pc+1]]
             elif o == 0x13: r[A] = '0' if w[pc+1] == 0 else 'I'
             elif o == 0x14: r[A] = 'I'
+            elif o == 0x16: assert w[pc+1] == 0; r[A:A+2] = ['J', 'j']
             elif o == 0x1a: st(w[pc+1]); r[A] = 'Ljava/lang/String;'
             elif o == 0x1f: obj(A); r[A] = ty(w[pc+1])
             elif o == 0x22: r[A] = f'!{pc}' + ty(w[pc+1])
@@ -103,14 +104,16 @@ def revisar(quien, est, off, params, ret):
                 if o < 0x67: r[A] = t
                 else: (obj if suf == 2 else ent_)(A); assert '!' not in str(r[A])
             elif 0x74 <= o <= 0x78:
-                c, nom, ar, re = met(w[pc+1]); arr = ([] if o == 0x77 else [c]) + ar; assert len(arr) == A <= sale; b0 = w[pc+2]
+                c, nom, ar, re = met(w[pc+1]); arr = [y for t in ([] if o == 0x77 else [c]) + ar for y in ((t, t.lower()) if t in ('J', 'D') else (t,))]; assert len(arr) == A <= sale; b0 = w[pc+2]
                 for k, t in enumerate(arr):
+                    if t in ('J', 'D', 'j', 'd'): assert r[b0 + k] == t, (quien, pc, nom, k); continue
                     (obj if OBJ(t) else ent_)(b0 + k); val = r[b0 + k]
                     if '!' in val: assert k == 0 and nom == '<init>', (quien, pc, nom)
                 if nom == '<init>': y = r[b0]; assert '!' in y; r = [y.split('L', 1)[0] and 'L' + y.split('L', 1)[1] if a == y else a for a in r]
                 nuevo = ('ret', re) if re != 'V' else None
                 if '-v' in sys.argv and quien not in revisar.__dict__.setdefault('v', set()): pass
-            elif o in (0x0a, 0x0c): assert res and res[0] == 'ret' and OBJ(res[1]) == (o == 0x0c), (quien, pc); r[A] = res[1]
+            elif o in (0x0a, 0x0c): assert res and res[0] == 'ret' and OBJ(res[1]) == (o == 0x0c) and res[1] not in ('J', 'D'), (quien, pc); r[A] = res[1]
+            elif o == 0x0b: assert res and res[0] == 'ret' and res[1] in ('J', 'D'), (quien, pc); r[A:A+2] = [res[1], res[1].lower()]
             elif o == 0x0d: assert res and res[0] == 'exc'; r[A] = res[1] if res[1] != '*' else 'Ljava/lang/Throwable;'
             res = nuevo; pc = sig
     return n, len(ini - set(vis))
