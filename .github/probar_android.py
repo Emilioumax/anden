@@ -1,6 +1,5 @@
 """Recorre Andén en un Android 16 simulado con toques reales. La app sale del mismo AAB que se sube a Google Play."""
-import re, subprocess, sys, time
-import xml.etree.ElementTree as ET
+import html, re, subprocess, sys, time
 from pathlib import Path
 C = Path('capturas'); C.mkdir(exist_ok=True); fallas = []
 def adb(*a, bytes_=False, veces=5):
@@ -10,15 +9,16 @@ def adb(*a, bytes_=False, veces=5):
         time.sleep(3); subprocess.run(['adb', 'wait-for-device'], timeout=60)
     return r.stdout if bytes_ else r.stdout.decode(errors='replace')
 def foto(n): time.sleep(1.5); (C / f'{n}.png').write_bytes(adb('exec-out', 'screencap', '-p', bytes_=True))
+ultimo = ''
 def nodos():
-    adb('shell', 'rm', '-f', '/sdcard/v.xml'); adb('shell', 'uiautomator', 'dump', '/sdcard/v.xml'); t = adb('shell', 'cat', '/sdcard/v.xml')
-    try: raiz = ET.fromstring(t[t.index('<?xml'):])
-    except (ValueError, ET.ParseError): return []
-    sal = []
-    for n in raiz.iter('node'):
-        x0, y0, x1, y1 = map(int, re.findall(r'-?\d+', n.get('bounds', '[0,0][0,0]')))
-        for t in {n.get('text', ''), n.get('content-desc', '')}:
-            if t and x1 > x0 and y1 > y0: sal.append((t, (x0 + x1) // 2, (y0 + y1) // 2, (x1 - x0) * (y1 - y0)))
+    global ultimo
+    adb('shell', 'rm', '-f', '/sdcard/v.xml'); aviso = adb('shell', 'uiautomator dump /sdcard/v.xml 2>&1'); t = adb('shell', 'cat /sdcard/v.xml 2>&1'); sal = []
+    for n in re.findall(r'<node (?:[^">]|"[^"]*")*>', t):   # a mano: el volcado no siempre es XML válido
+        a = {k: html.unescape(v) for k, v in re.findall(r'([\w-]+)="([^"]*)"', n)}
+        x0, y0, x1, y1 = map(int, re.findall(r'-?\d+', a.get('bounds', '[0,0][0,0]')))
+        for s in {a.get('text', ''), a.get('content-desc', '')}:
+            if s and x1 > x0 and y1 > y0: sal.append((s, (x0 + x1) // 2, (y0 + y1) // 2, (x1 - x0) * (y1 - y0)))
+    ultimo = f'{aviso.strip()[:150]} | {len(t)} letras | {[s[0][:40] for s in sal[:14]]}'
     return sal
 def busca(texto, seg=30):
     fin, b = time.time() + seg, texto.lower()
@@ -27,7 +27,7 @@ def busca(texto, seg=30):
             h = [n for n in nodos() if igual(n[0].lower())]
             if h: return min(h, key=lambda n: n[3])
         time.sleep(1)
-    raise AssertionError(f'no apareció "{texto}"')
+    raise AssertionError(f'no apareció "{texto}". Se veía: {ultimo}')
 def toca(texto, seg=30): _, x, y, _ = busca(texto, seg); adb('shell', 'input', 'tap', str(x), str(y)); time.sleep(1.2)
 def atras(): adb('shell', 'input', 'keyevent', '4'); time.sleep(1.5)
 def foco(): return ' '.join(re.findall(r'mCurrentFocus=.*', adb('shell', 'dumpsys', 'window')))
