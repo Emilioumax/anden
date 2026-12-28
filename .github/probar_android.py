@@ -32,10 +32,15 @@ def toca(texto, seg=30): _, x, y, _ = busca(texto, seg); adb('shell', 'input', '
 def atras(): adb('shell', 'input', 'keyevent', '4'); time.sleep(1.5)
 def foco(): return ' '.join(re.findall(r'mCurrentFocus=.*', adb('shell', 'dumpsys', 'window')))
 def abre(): print(' '.join(adb('shell', 'am', 'start', '-W', '-n', 'mx.anden.app/.Principal').split())); time.sleep(4)
+def cierra(): adb('shell', 'am', 'force-stop', 'mx.anden.app'); time.sleep(1)
+def sin_arbol(): return len(nodos()) <= 1   # solo el título, aunque la pantalla se vea bien
 def paso(nombre, f):
-    try: f(); print('  bien ', nombre, flush=True)
-    except Exception as e:
-        fallas.append(nombre); print('  FALLA', nombre, '|', e, flush=True); foto('falla-' + re.sub(r'\W+', '-', nombre))
+    for vez in (1, 2):
+        try: f(); print('  bien ', nombre, flush=True); return
+        except Exception as e:
+            # Error de Chromium anterior a la 150: marca una zona como vacía hasta que la app se reinicia
+            if vez == 1 and sin_arbol(): print('        el visor web dejó de describir la pantalla; se reinicia la app y se repite:', nombre, flush=True); foto('visor-' + re.sub(r'\W+', '-', nombre)); cierra(); abre(); continue
+            fallas.append(nombre); print('  FALLA', nombre, '|', e, flush=True); foto('falla-' + re.sub(r'\W+', '-', nombre)); return
 def cierto(c, m): assert c, m
 
 def estacion(campo, letras, nombre):
@@ -54,7 +59,7 @@ def privacidad():
     atras(); busca('Versión 1'); atras(); busca('¿A dónde vas?')
 
 adb('install', 'prueba.apk'); adb('logcat', '-c'); adb('emu', 'geo', 'fix', '-99.1413', '19.4352')
-permisos = set(re.findall(r'android\.permission\.\w+', adb('shell', 'dumpsys', 'package', 'mx.anden.app'))); print('Permisos:', permisos or 'ninguno')
+permisos = set(re.findall(r'android\.permission\.\w+', adb('shell', 'dumpsys', 'package', 'mx.anden.app'))); print('Permisos:', permisos or 'ninguno'); print('Visor web:', ' '.join(re.findall(r'Current WebView package.*', adb('shell', 'dumpsys', 'webviewupdate'))))
 abre()
 paso('abre en Inicio', lambda: (busca('¿A dónde vas?', 60), foto('3-inicio')))
 paso('solo pide ubicación aproximada', lambda: cierto(permisos == {'android.permission.ACCESS_COARSE_LOCATION'}, permisos))
@@ -70,7 +75,7 @@ def giro():
 paso('girar', giro)
 paso('modo oscuro', lambda: (adb('shell', 'cmd', 'uimode', 'night', 'yes'), time.sleep(4), busca('¿A dónde vas?'), foto('b-oscuro')))
 paso('atrás desde Inicio sale de la app', lambda: (atras(), cierto('mx.anden.app' not in foco(), foco())))
-paso('recuerda el viaje al volver a abrir', lambda: (adb('shell', 'am', 'force-stop', 'mx.anden.app'), abre(), busca('Universidad')))
+paso('recuerda el viaje al volver a abrir', lambda: (cierra(), abre(), busca('Universidad')))
 cierres = adb('logcat', '-d', '-b', 'crash')
 paso('sin cierres inesperados', lambda: cierto('mx.anden.app' not in cierres, cierres[-1500:]))
 print('FALLAS:', fallas or 'ninguna'); sys.exit(bool(fallas))
