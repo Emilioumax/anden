@@ -26,7 +26,7 @@ function Paso({ p, i, cerrada }) {
         <p className="direccion"><Linea id={p.linea} /><span>Dirección <b>{p.direccion}</b></span></p>
         <p className="nodo">{estacion(0, 'Sube en')}</p>
         {medio.length > 0 && (
-          <details><summary>{plural(medio.length, 'estación intermedia', 'estaciones intermedias')}, unos {minutosDe(p)} min</summary>
+          <details><summary>{plural(medio.length, 'estación intermedia', 'estaciones intermedias')}, unos {minutosDe(p)}{'\u00a0'}min</summary>
             <ol>{medio.map(id => <li key={id}>{rotulo(id)}{cerrada(id) && <em> (cerrada, el tren no para)</em>}</li>)}</ol>
           </details>
         )}

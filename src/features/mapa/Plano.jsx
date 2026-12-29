@@ -169,7 +169,7 @@ export default function Plano({ ruta, linea, seleccion, motor, alElegir, margen,
     return () => { o.disconnect(); cancelAnimationFrame(anima.current); };
   }, []);
   useEffect(() => { if (!primera.current) inicial(true); }, [ruta, linea]);
-  useEffect(() => { if (!primera.current) acomodar.current(disposicion.startsWith('grande')); }, [disposicion]); // el panel cambió de lugar
+  useEffect(() => { if (!primera.current) acomodar.current(disposicion.startsWith('grande')); }, [disposicion]); // cambió el lugar del panel, el tamaño de la letra o el margen de arriba
   useEffect(() => { if (seleccion) encuadrar([seleccion], true, Math.min(v.current.w, tam.current[0] / .95)); }, [seleccion]);
   useImperativeHandle(control, () => ({ acercar: f => mover(acercar(f)), todo: () => encuadrar(Object.keys(E), true) }));
 

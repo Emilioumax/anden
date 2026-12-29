@@ -35,10 +35,10 @@ static BOOL propia(NSURL *url) { return url && [[url scheme] isEqualToString:@"a
 @end
 
 @interface Pantalla : UIViewController CUMPLE(WKNavigationDelegate, WKUIDelegate, CLLocationManagerDelegate, UITabBarDelegate) {
-    WKWebView *web; UITabBar *barra; CLLocationManager *gps;
+    UIViewController *cuadro; WKWebView *web; UITabBar *barra; CLLocationManager *gps;
     BOOL oscuro, esperando, precisa, sinBarra;
     int caidas, primera;
-    CGFloat extra; // lo que la barra de secciones suma al margen de abajo
+    CGFloat extra; // lo que la barra de secciones suma al margen de abajo de la página
 }
 - (void)empezarEn:(NSString *)seccion;
 - (void)ir:(NSString *)seccion;
@@ -65,7 +65,10 @@ static BOOL propia(NSURL *url) { return url && [[url scheme] isEqualToString:@"a
     [web setOpaque:NO];
     [[web scrollView] setContentInsetAdjustmentBehavior:2]; // nunca: los márgenes se ponen abajo
     [[web scrollView] setBounces:NO];
-    [[self view] addSubview:web];
+    // La página va en un controlador propio: así, lo que suma la barra a sus márgenes no cambia los de la barra ni vuelve a acomodar todo.
+    cuadro = [C(UIViewController) new];
+    [self addChildViewController:cuadro]; [[self view] addSubview:[cuadro view]]; [cuadro didMoveToParentViewController:self];
+    [[cuadro view] addSubview:web];
 
     NSMutableArray *botones = [C(NSMutableArray) array];
     for (int i = 0; i < CUANTAS; i++) {
@@ -82,13 +85,12 @@ static BOOL propia(NSURL *url) { return url && [[url scheme] isEqualToString:@"a
 - (void)viewDidLayoutSubviews {
     [super viewDidLayoutSubviews];
     CGRect b = [[self view] bounds]; UIEdgeInsets s = [[self view] safeAreaInsets]; CGFloat alto = 0;
-    CGFloat borde = s.bottom - extra; if (borde < 0) borde = 0;
-    if (!sinBarra) { alto = [barra sizeThatFits:CGSizeMake(b.size.width, 0)].height; if (alto < 49 + borde) alto = 49 + borde; }
+    if (!sinBarra) { alto = [barra sizeThatFits:CGSizeMake(b.size.width, 0)].height; if (alto < 49 + s.bottom) alto = 49 + s.bottom; }
     [barra setHidden:sinBarra];
     if (!sinBarra) [barra setFrame:CGRectMake(0, b.size.height - alto, b.size.width, alto)];
-    [web setFrame:b];
-    CGFloat nuevo = alto > borde ? alto - borde : 0;
-    if (nuevo != extra) { extra = nuevo; UIEdgeInsets mas = {0, 0, nuevo, 0}; [self setAdditionalSafeAreaInsets:mas]; }
+    [[cuadro view] setFrame:b]; [web setFrame:b];
+    CGFloat nuevo = alto > s.bottom ? alto - s.bottom : 0;
+    if (nuevo != extra) { extra = nuevo; UIEdgeInsets mas = {0, 0, nuevo, 0}; [cuadro setAdditionalSafeAreaInsets:mas]; }
 }
 - (UIStatusBarStyle)preferredStatusBarStyle { return oscuro ? 1 : 3; }
 - (void)tabBar:(UITabBar *)t didSelectItem:(UITabBarItem *)b { NSInteger n = [b tag]; if (n >= 0 && n < CUANTAS) [self ir:SECCIONES[n]]; }

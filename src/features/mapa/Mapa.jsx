@@ -7,8 +7,8 @@ import { lineas, nombreDe, porEstacion, porLinea, rotulo, terminales } from '../
 import { useApp } from '../../contexto.js';
 
 // Mismos límites que en estilos.css
-const ancha = matchMedia('(min-width: 56rem)');
-const acostada = matchMedia('(max-height: 30rem) and (min-width: 36rem) and (max-width: 55.99rem)');
+const ancha = matchMedia('(min-width: 56rem) and (min-height: 30.01rem)');
+const acostada = matchMedia('(max-height: 30rem) and (min-width: 36rem)');
 function useMedio(medio) {
   const [si, setSi] = useState(medio.matches);
   useEffect(() => { const f = () => setSi(medio.matches); medio.addEventListener('change', f); return () => medio.removeEventListener('change', f); }, [medio]);
@@ -24,14 +24,14 @@ export default function Mapa() {
   // En computadora la pantalla de rutas ya muestra el resumen junto al mapa
   const hoja = estacion ? 'ficha' : activa ? (grande && vista === 'rutas' ? null : 'ruta') : linea ? 'linea' : null;
   // El mapa llega hasta los bordes: se descuenta la barra de estado y la de secciones
-  const yo = useRef(null), [[sup, inf], setBordes] = useState([0, 0]);
+  const yo = useRef(null), [[sup, inf, k], setBordes] = useState([0, 0, 1]); // k: cuánto creció la letra
   useLayoutEffect(() => {
-    const medir = () => { const e = getComputedStyle(yo.current.parentElement), n = [parseFloat(e.paddingTop) || 0, parseFloat(e.paddingBottom) || 0]; setBordes(b => (b[0] === n[0] && b[1] === n[1] ? b : n)); };
+    const medir = () => { const e = getComputedStyle(yo.current.parentElement), n = [parseFloat(e.paddingTop) || 0, parseFloat(e.paddingBottom) || 0, parseFloat(getComputedStyle(document.documentElement).fontSize) / 16]; setBordes(b => (b.every((x, i) => x === n[i]) ? b : n)); };
     medir(); addEventListener('resize', medir); return () => removeEventListener('resize', medir);
   }, [vista, grande, deLado]);
   const margen = grande ? { arriba: 90, abajo: 40, izq: 30, der: 70, panel: hoja ? 400 : 0 }
-    : deLado ? { arriba: sup + 92, abajo: inf + 36, izq: hoja ? 322 : 20, der: 72 }
-    : { arriba: sup + 156, abajo: inf + 40, izq: 20, der: 20, debajo: !!hoja };
+    : deLado ? { arriba: sup + 56 * k + 36, abajo: inf + 36, izq: hoja ? 304 * k + 24 : 20, der: 72 }
+    : { arriba: sup + 128 * k + 28, abajo: inf + 40, izq: 20, der: 20, debajo: !!hoja };
 
   function verLinea(id) {
     setEstacion(null); setConRuta(false);
@@ -40,7 +40,7 @@ export default function Mapa() {
   return (
     <section ref={yo} className={`mapa${hoja ? ' con-hoja' : ''}`} role={vista === 'mapa' ? 'main' : undefined} aria-label="Mapa">
       {vista === 'mapa' && <h1 className="oculto">Mapa</h1>}
-      <Plano ruta={activa} linea={linea} seleccion={estacion} motor={motor} margen={margen} disposicion={grande ? (activa && vista === 'rutas' ? 'grande-sin-panel' : 'grande') : deLado ? 'lado' : 'alto'} control={control} alElegir={setEstacion} />
+      <Plano ruta={activa} linea={linea} seleccion={estacion} motor={motor} margen={margen} disposicion={`${grande ? (activa && vista === 'rutas' ? 'grande-sin-panel' : 'grande') : deLado ? 'lado' : 'alto'} ${k} ${sup}`} control={control} alElegir={setEstacion} />
       <div className="mapa-arriba">
         <button type="button" className="buscador vidrio" onClick={() => abrirSelector('mapa')}><Icono n="buscar" />Buscar estación</button>
         <div className="mapa-lineas" role="group" aria-label="Resaltar una línea">
