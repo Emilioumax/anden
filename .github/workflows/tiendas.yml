@@ -19,7 +19,8 @@ jobs:
         with: { distribution: temurin, java-version: '17' }
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1   # v6.3.0
         with: { python-version: '3.12' }
-      - run: pip install --require-hashes --only-binary :all: -r .github/requisitos-android.txt
+      - run: |
+          pip install --require-hashes --only-binary :all: -r .github/requisitos-android.txt
       # La llave real nunca se sube: aquí se crea una de prueba
       - run: python android/construir_aab.py listo-para-publicar Anden.aab && python android/revisar_aab.py Anden.aab
       - name: Validación de Google
