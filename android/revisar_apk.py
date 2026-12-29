@@ -144,7 +144,7 @@ reglas = {
     'sin conexiones sin cifrar': app.get('usesCleartextTraffic') == 0,
     'sin estadísticas del WebView': {'name': 'android.webkit.WebView.MetricsOptOut', 'value': 0xffffffff} in por('meta-data'),
     'una sola pantalla y nada más expuesto': len(por('activity')) == 1 and por('activity')[0].get('taskAffinity') == '' and not any(por(t_) for t_ in ('service', 'receiver', 'provider', 'activity-alias')),
-    'solo los archivos esperados': set(web) == {'index.html', 'app.js', 'app.css', 'cierres.json'},
+    'solo los archivos esperados': set(web) == {'index.html', 'app.js', 'app.css', 'cierres.json', 'dia.webp', 'noche.webp'},
     'página sin código en línea': b'<script>' not in web['index.html'] and b'style=' not in web['index.html'] and b' on' + b'load=' not in web['index.html'],
     'sin eval': b'eval(' not in web['app.js'] and b'new Function' not in web['app.js'],
     'política de contenido presente': b"default-src 'none'" in x and b"require-trusted-types-for 'script'" in x,

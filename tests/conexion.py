@@ -31,10 +31,10 @@ def abrir(pg, espera=12000):
     try: pg.goto(URL, wait_until='commit', timeout=espera); pg.wait_for_selector('.barra', timeout=espera); return time.time() - t
     except Exception as e: return None
 def ruta(pg):
-    pg.goto(URL + '#rutas'); pg.wait_for_selector('.salida')
+    pg.goto(URL + '#rutas'); pg.wait_for_selector('.portada')
     for i, n in enumerate(('Pantitlán', 'Universidad')):
-        pg.locator('.salida button').nth(i).click(); pg.fill('#buscar-estacion', n); pg.keyboard.press('Enter'); pg.wait_for_timeout(250)
-    return '41 min' in pg.inner_text('body')
+        pg.goto(URL + '#inicio'); pg.wait_for_selector('.parada'); pg.locator('.parada').nth(i).click(); pg.fill('#buscar-estacion', n); pg.keyboard.press('Enter'); pg.wait_for_timeout(250)
+    pg.goto(URL + '#rutas'); pg.wait_for_timeout(250); return '41 min' in pg.inner_text('.opciones') and pg.evaluate("document.querySelector('.escena img').decode().then(()=>true,()=>false)")
 with sync_playwright() as p:
     b = p.chromium.launch()
     cx = b.new_context(viewport={'width': 390, 'height': 844}); pg = cx.new_page(); err = []

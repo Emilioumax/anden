@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { enCDMX, esFestivo, estadoHorario } from '../src/horario.js';
+import { enCDMX, esDeNoche, esFestivo, estadoHorario } from '../src/horario.js';
 import { diasDesde, vigencia, vigentes } from '../src/routing/cierres.js';
 
 const leer = n => JSON.parse(readFileSync(new URL(`../src/data/${n}.json`, import.meta.url)));
@@ -18,6 +18,14 @@ test('horario: usa la hora de la Ciudad de México y no la del celular', () => {
   assert.equal(estadoHorario(new Date('2026-12-28T10:59:00Z')).abierto, false); // 4:59
   assert.equal(estadoHorario(new Date('2026-12-28T11:00:00Z')).abierto, true); // 5:00
   assert.equal(estadoHorario(new Date('2026-12-29T05:30:00Z')).restan, 30); // 23:30
+});
+test('de noche: sigue el amanecer y el anochecer de la Ciudad de México todo el año', () => {
+  const noche = t => esDeNoche(new Date(`${t}:00-06:00`));
+  // Horas conocidas de salida y puesta del sol, con diez minutos de margen
+  for (const [dia, sale, pone] of [['2026-12-28', '07:08', '18:06'], ['2026-06-21', '05:59', '19:18'], ['2026-03-20', '06:42', '18:46'], ['2026-09-22', '06:25', '18:32']]) {
+    const mas = (h, m) => new Date(Date.UTC(2000, 0, 1, +h.slice(0, 2), +h.slice(3) + m)).toISOString().slice(11, 16);
+    assert.deepEqual([mas(sale, -10), mas(sale, 10), '12:00', mas(pone, -10), mas(pone, 10), '23:59', '00:01'].map(h => noche(`${dia}T${h}`)), [true, false, false, false, true, true, true], dia);
+  }
 });
 test('24 y 31 de diciembre: cierra a las 23:00 y anuncia la apertura del día siguiente', () => {
   const h = t => estadoHorario(new Date(`${t}:00-06:00`));

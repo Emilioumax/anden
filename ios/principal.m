@@ -9,7 +9,7 @@ enum { AVISOS = 3, CUANTAS = 5 };
 static int numero(NSString *s) { for (int i = 0; s && i < CUANTAS; i++) if ([s isEqualToString:SECCIONES[i]]) return i; return -1; }
 static BOOL propia(NSURL *url) { return url && [[url scheme] isEqualToString:@"anden"] && [[url host] isEqualToString:@"app"]; }
 
-/** Entrega solo los cuatro archivos de la app. Cualquier otra ruta no existe. */
+/** Entrega solo los archivos de la app. Cualquier otra ruta no existe. */
 @interface Archivos : NSObject CUMPLE(WKURLSchemeHandler)
 @end
 @implementation Archivos
@@ -20,6 +20,7 @@ static BOOL propia(NSURL *url) { return url && [[url scheme] isEqualToString:@"a
     [tipos setObject:@"text/javascript; charset=utf-8" forKey:@"/app.js"];
     [tipos setObject:@"text/css; charset=utf-8" forKey:@"/app.css"];
     [tipos setObject:@"application/json; charset=utf-8" forKey:@"/cierres.json"];
+    [tipos setObject:@"image/webp" forKey:@"/dia.webp"]; [tipos setObject:@"image/webp" forKey:@"/noche.webp"];
     if (propia(url) && ruta) tipo = [tipos objectForKey:ruta];
     if (tipo) datos = [C(NSData) dataWithContentsOfURL:[[[C(NSBundle) mainBundle] resourceURL] URLByAppendingPathComponent:[@"www" stringByAppendingString:ruta]]];
     [cabeceras setObject:(datos ? tipo : @"text/plain") forKey:@"Content-Type"];
@@ -37,6 +38,7 @@ static BOOL propia(NSURL *url) { return url && [[url scheme] isEqualToString:@"a
     WKWebView *web; UITabBar *barra; CLLocationManager *gps;
     BOOL oscuro, esperando, precisa, sinBarra;
     int caidas, primera;
+    CGFloat extra; // lo que la barra de secciones suma al margen de abajo
 }
 - (void)empezarEn:(NSString *)seccion;
 - (void)ir:(NSString *)seccion;
@@ -76,14 +78,17 @@ static BOOL propia(NSURL *url) { return url && [[url scheme] isEqualToString:@"a
     [self pintar];
     [web loadRequest:[C(NSURLRequest) requestWithURL:[C(NSURL) URLWithString:[C(NSString) stringWithFormat:@"anden://app/index.html#%@", SECCIONES[primera]]]]];
 }
-// La página va debajo de la barra de estado y encima de la barra de secciones. Si esta se oculta, llega hasta el borde.
+// La página ocupa toda la pantalla. Los márgenes seguros le dicen qué tapan la hora, la cámara y la barra de secciones.
 - (void)viewDidLayoutSubviews {
     [super viewDidLayoutSubviews];
     CGRect b = [[self view] bounds]; UIEdgeInsets s = [[self view] safeAreaInsets]; CGFloat alto = 0;
-    if (!sinBarra) { alto = [barra sizeThatFits:CGSizeMake(b.size.width, 0)].height; if (alto < 49 + s.bottom) alto = 49 + s.bottom; }
+    CGFloat borde = s.bottom - extra; if (borde < 0) borde = 0;
+    if (!sinBarra) { alto = [barra sizeThatFits:CGSizeMake(b.size.width, 0)].height; if (alto < 49 + borde) alto = 49 + borde; }
     [barra setHidden:sinBarra];
     if (!sinBarra) [barra setFrame:CGRectMake(0, b.size.height - alto, b.size.width, alto)];
-    [web setFrame:CGRectMake(s.left, s.top, b.size.width - s.left - s.right, b.size.height - s.top - alto)];
+    [web setFrame:b];
+    CGFloat nuevo = alto > borde ? alto - borde : 0;
+    if (nuevo != extra) { extra = nuevo; UIEdgeInsets mas = {0, 0, nuevo, 0}; [self setAdditionalSafeAreaInsets:mas]; }
 }
 - (UIStatusBarStyle)preferredStatusBarStyle { return oscuro ? 1 : 3; }
 - (void)tabBar:(UITabBar *)t didSelectItem:(UITabBarItem *)b { NSInteger n = [b tag]; if (n >= 0 && n < CUANTAS) [self ir:SECCIONES[n]]; }

@@ -1,8 +1,8 @@
 """Prueba la app web tal como va dentro del IPA, con el puente de iPhone simulado. El motor es Chromium, no Safari.
 Uso: python tests/iphone.py Anden.ipa"""
-import http.server, json, sys, threading, zipfile
+import datetime, http.server, json, sys, threading, zipfile
 from playwright.sync_api import sync_playwright
-z = zipfile.ZipFile(sys.argv[1]); W = 'Payload/Anden.app/www'; T = {'html': 'text/html', 'js': 'text/javascript', 'css': 'text/css', 'json': 'application/json'}
+z = zipfile.ZipFile(sys.argv[1]); W = 'Payload/Anden.app/www'; T = {'html': 'text/html', 'js': 'text/javascript', 'css': 'text/css', 'json': 'application/json', 'webp': 'image/webp'}
 class S(http.server.BaseHTTPRequestHandler):
     def log_message(s, *a): pass
     def do_GET(s):
@@ -25,7 +25,7 @@ with sync_playwright() as p:
             if d.default_value.startswith('ubicar:') and cola:
                 r = cola.pop(0)
                 if r: g.evaluate(f'setTimeout(()=>window.andenUbicacion&&andenUbicacion({r}),50)')
-        g.on('dialog', prompt); g.goto(U); g.wait_for_selector('.cabeza'); return g
+        g.on('dialog', prompt); g.clock.install(time=datetime.datetime(2026, 12, 28, 18, tzinfo=datetime.timezone.utc)); g.clock.resume(); g.goto(U); g.wait_for_selector('.cabeza'); return g
     g = nueva([])
     ok('abre y avisa tema, sección y avisos', set(g.ordenes) >= {'tema:claro', 'seccion:inicio'} and any(o.startswith('avisos:') for o in g.ordenes), g.ordenes); ok('sin errores', not g.err, g.err)
     ok('no repite la barra de secciones', not g.is_visible('.barra'))
@@ -33,7 +33,7 @@ with sync_playwright() as p:
     g.evaluate("andenIr('nada')"); g.wait_for_timeout(100); ok('ignora secciones desconocidas', g.ordenes[-1] == 'seccion:mapa'); g.evaluate("andenIr('inicio')"); g.wait_for_timeout(200)
     g.click('.parada.origen'); ok('al buscar oculta la barra', g.ordenes[-1] == 'barra:no', g.ordenes); g.evaluate("andenIr('avisos')"); g.wait_for_timeout(200); ok('al cambiar de sección cierra el buscador', 'barra:si' in g.ordenes and not g.locator('dialog[open]').count(), g.ordenes); g.evaluate("andenIr('inicio')"); g.wait_for_timeout(200)
     for k, t in (('origen', 'pantitlan'), ('destino', 'universidad')): g.click(f'.parada.{k}'); g.fill('#buscar-estacion', t); g.keyboard.press('Enter'); g.wait_for_selector('.selector', state='detached')
-    g.click('.boton.amarillo'); ok('calcula rutas', '41 min' in g.inner_text('.opciones')); g.click('text=Compartir'); g.wait_for_timeout(150); ok('comparte por la app', g.ordenes[-1].startswith('compartir:Pantitlán a Universidad en Metro'), g.ordenes)
+    g.click('.boton.amarillo'); ok('calcula rutas', '41 min' in g.inner_text('.opciones')); g.click('[aria-label="Compartir"]'); g.wait_for_timeout(150); ok('comparte por la app', g.ordenes[-1].startswith('compartir:Pantitlán a Universidad en Metro'), g.ordenes)
     g.goto(U + '#avisos'); g.wait_for_timeout(300); ok('avisos incluidos', 'revisada el' in g.inner_text('main')); g.goto(U + '#perfil'); g.wait_for_timeout(200); t = g.inner_text('main'); ok('no ofrece instalarse', 'Instalar' not in t); g.click('text=Aviso de privacidad'); ok('el aviso de privacidad va dentro', 'Qué guarda y dónde' in g.inner_text('dialog')); g.click('dialog >> [aria-label=Cerrar]'); g.wait_for_timeout(150)
     g.get_by_label('Oscura').check(); g.wait_for_timeout(150); ok('cambia la barra de estado', g.ordenes[-1] == 'tema:oscuro'); ok('nada sale de la app', not g.fuera, g.fuera); ok('sin errores', not g.err, g.err)
     g = nueva([], color_scheme='dark'); ok('sigue el modo oscuro del iPhone', 'tema:oscuro' in g.ordenes and 'tema:claro' not in g.ordenes, g.ordenes)

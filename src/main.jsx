@@ -21,6 +21,8 @@ class Red extends Component {
     );
   }
 }
+// Desenfocar lo que hay detrás de las tarjetas cuesta: con poca memoria se dibujan lisas
+if (navigator.deviceMemory < 3) document.documentElement.dataset.liso = '';
 createRoot(document.getElementById('root')).render(<Red><App /></Red>);
 
 // Funcionar sin internet. Se omite en la vista previa publicada (no se permite) y al programar con Vite (estorba).

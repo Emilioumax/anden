@@ -20,7 +20,7 @@ def leer(b):
     return o
 uno = lambda m, c, d=b'': m.get(c, [d])[0]; txt = lambda m, c: uno(m, c).decode()
 r = subprocess.run(['jarsigner', '-verify', '-strict', sys.argv[1]], capture_output=True, text=True); ok('firma', 'jar verified' in r.stdout, r.stdout[-200:])
-ok('estructura', set(nombres) == {'BundleConfig.pb', 'base/manifest/AndroidManifest.xml', 'base/resources.pb', 'base/dex/classes.dex', 'base/res/mipmap-xxxhdpi-v4/icono.png', 'base/res/mipmap-xxxhdpi-v4/icono_frente.png', 'base/res/mipmap-anydpi-v26/icono.xml', 'base/res/xml/reglas.xml', *(f'base/assets/www/{n}' for n in ('index.html', 'app.js', 'app.css', 'cierres.json'))}, nombres)
+ok('estructura', set(nombres) == {'BundleConfig.pb', 'base/manifest/AndroidManifest.xml', 'base/resources.pb', 'base/dex/classes.dex', 'base/res/mipmap-xxxhdpi-v4/icono.png', 'base/res/mipmap-xxxhdpi-v4/icono_frente.png', 'base/res/mipmap-anydpi-v26/icono.xml', 'base/res/xml/reglas.xml', *(f'base/assets/www/{n}' for n in ('index.html', 'app.js', 'app.css', 'cierres.json', 'dia.webp', 'noche.webp'))}, nombres)
 # recursos: identificadores, archivos y referencias
 tabla, ids, rutas, refs = leer(z.read('base/resources.pb')), {}, {}, set(); paq = leer(uno(tabla, 2)); ok('paquete', txt(paq, 2) == 'mx.anden.app' and uno(leer(uno(paq, 1)), 1, 0) == 0x7f)
 for t in map(leer, paq[3]):

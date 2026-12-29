@@ -1,6 +1,7 @@
 """Pruebas en un navegador real. Uso: python tests/navegador.py http://127.0.0.1:8123/
 Necesita Playwright para Python y la app ya compilada y servida en esa dirección."""
-import json, sys
+import io, json, sys
+from PIL import Image
 from playwright.sync_api import sync_playwright
 U = sys.argv[1]; fallas = []; M = json.load(open('src/data/mapa.json', encoding='utf-8')); EST = {e['id']: e for e in json.load(open('src/data/estaciones.json', encoding='utf-8'))}
 def ok(que, si, extra=''):
@@ -11,6 +12,16 @@ CONTRASTE = '''()=>{const lum=c=>{const v=c.map(x=>{x/=255;return x<=.03928?x/12
   let p=e,f=null;while(p&&!f){const b=rgb(getComputedStyle(p).backgroundColor);if(b.a>.9)f=b.c;p=p.parentElement}
   const t=rgb(getComputedStyle(e).color).c,[x,y]=[lum(t),lum(f||[255,255,255])].sort((a,b)=>b-a),r=(x+.05)/(y+.05),st=getComputedStyle(e),g=parseFloat(st.fontSize)>=18.6&&+st.fontWeight>=700;
   if(r<(g?3:4.5))malos.push([e.textContent.trim().slice(0,24),e.className,+r.toFixed(2)])}return malos}'''
+# Sobre la imagen el fondo cambia de un punto a otro: se quitan las letras, se toma una foto y se compara cada texto con lo que tiene detrás
+def sobre_imagen(g):
+    textos = g.evaluate('''()=>{const r=[];for(const e of document.querySelectorAll('.portada *')){if(e.closest('svg,.oculto,.boton,.linea')||![...e.childNodes].some(n=>n.nodeType===3&&n.data.trim()))continue;const s=getComputedStyle(e),q=[...e.childNodes].filter(n=>n.nodeType===3&&n.data.trim()).flatMap(n=>{const k=document.createRange();k.selectNodeContents(n);return[...k.getClientRects()]});for(const b of q)if(b.bottom>0&&b.top<innerHeight&&!(document.querySelector('.barra').checkVisibility()&&b.bottom>document.querySelector('.barra').getBoundingClientRect().top))r.push([e.textContent.trim().slice(0,22),[b.left,b.top,b.right,b.bottom],s.color.match(/[\\d.]+/g).map(Number).slice(0,3),parseFloat(s.fontSize)>=24||(parseFloat(s.fontSize)>=18.6&&+s.fontWeight>=700)])}return r}''')
+    g.evaluate("c=>{const h=new CSSStyleSheet();h.replaceSync(c);document.adoptedStyleSheets=[h]}", '.portada *{color:transparent!important;text-shadow:none!important;text-decoration-color:transparent!important}.portada svg,.portada .parada::before{visibility:hidden!important}'); im = Image.open(io.BytesIO(g.screenshot())).convert('RGB'); g.evaluate('document.adoptedStyleSheets=[]'); k = im.width / g.viewport_size['width']; malos = []
+    lum = lambda c: sum(p * (v / 12.92 if v <= .03928 else ((v + .055) / 1.055) ** 2.4) for p, v in zip((.2126, .7152, .0722), (x / 255 for x in c)))
+    for t, (x0, y0, x1, y1), color, grande in textos:
+        z = im.crop((max(0, int(x0 * k)), max(0, int(y0 * k)), min(im.width, int(x1 * k) + 1), min(im.height, int(y1 * k) + 1))); a = lum(color)
+        r = sorted((max(a, l) + .05) / (min(a, l) + .05) for l in map(lum, z.resize((max(1, z.width // 4), max(1, z.height // 4)), Image.BOX).get_flattened_data())); peor = r[len(r) // 20]
+        if peor < (3 if grande else 4.5): malos.append((t, round(peor, 2)))
+    return malos
 CHICOS = '''()=>[...document.querySelectorAll('.app button,.app a.aviso-corto,.barra a,summary')].filter(b=>b.getClientRects().length).map(b=>[b.textContent.trim().slice(0,20)||b.ariaLabel,b.getBoundingClientRect()]).filter(([,r])=>r.height<43.5||r.width<43.5).map(([t,r])=>[t,Math.round(r.width),Math.round(r.height)])'''
 with sync_playwright() as p:
     b = p.chromium.launch()
@@ -25,6 +36,7 @@ with sync_playwright() as p:
         g.click(f'.parada.{campo}'); g.fill('#buscar-estacion', texto); g.keyboard.press('Enter'); g.wait_for_selector('.selector', state='detached')
 
     def ir(g, donde):
+        if not g.is_visible('.barra'): g.click('[aria-label="Volver a Inicio"]')   # en la ruta la barra se quita
         g.click(f'.barra a[href="#{donde.lower()}"]'); g.wait_for_selector(f'.app.en-{donde.lower()}')
     def ver(g):
         g.click('.boton.amarillo'); g.wait_for_selector('.app.en-rutas')
@@ -35,9 +47,10 @@ with sync_playwright() as p:
     elegir(g, 'origen', 'panti'); elegir(g, 'destino', 'universidad'); ver(g)
     ok('Pantitlán a Universidad', g.inner_text('.opciones button >> nth=0').split('\n')[1] == '41 min', g.inner_text('.opciones'))
     g.click('text=Guardar'); ir(g, 'Inicio'); g.reload(); ok('el viaje guardado sobrevive a recargar', g.locator('.viajes li').count() == 1 and g.locator('.viajes .fav').count() == 1)
-    ir(g, 'Rutas'); g.click('[aria-label="Invertir origen y destino"]'); ok('invertir', 'Universidad' in g.inner_text('.parada.origen'))
-    elegir(g, 'destino', 'universidad'); ok('misma estación avisa', 'misma estación' in g.inner_text('[role=alert]'))
-    g.go_back(); g.wait_for_timeout(100); ok('botón atrás', g.locator('.salida h2').count() == 1); ok('sin errores', not g.err, g.err)
+    ir(g, 'Rutas'); ok('primero el tiempo', g.inner_text('.enorme [aria-hidden]') == '41 min' and 'Llegas a Universidad' in g.inner_text('.llegada'), g.inner_text('.llegada')); g.click('.datos button'); ok('otra ruta', g.inner_text('.enorme [aria-hidden]') == '48 min' and g.get_attribute('.opciones button >> nth=1', 'aria-pressed') == 'true'); g.click('text=Ver paso a paso'); g.wait_for_timeout(700); ok('baja al paso a paso', 0 <= g.locator('.pasos').bounding_box()['y'] < 200)
+    ir(g, 'Inicio'); g.click('[aria-label="Invertir origen y destino"]'); ok('invertir', 'Universidad' in g.inner_text('.parada.origen'))
+    elegir(g, 'destino', 'universidad'); ver(g); ok('misma estación avisa', 'misma estación' in g.inner_text('[role=alert]'))
+    g.go_back(); g.wait_for_timeout(100); ok('botón atrás', g.locator('.en-inicio .enorme').count() == 1); ok('sin errores', not g.err, g.err)
 
     print('Buscador'); g = nueva()
     g.click('.parada.origen')
@@ -68,7 +81,7 @@ with sync_playwright() as p:
     g.click('[aria-label="Ver toda la red"]'); g.wait_for_timeout(450); a = caja()[2]; t('touchStart', 30); t('touchMove', 70); t('touchMove', 120); t('touchEnd', 0); g.wait_for_timeout(50); ok('pellizco acerca', caja()[2] < a * .5, (a, caja()[2]))
     g.mouse.move(195, 400); a = caja()[2]; g.mouse.wheel(0, 300); g.wait_for_timeout(50); ok('rueda aleja', caja()[2] > a)
     for l in range(12): g.click(f'.mapa-lineas button >> nth={l}')
-    r = g.locator('.hoja').bounding_box(); ok('resaltar línea', g.locator('.recorre li').count() == 20 and r['width'] > 380 and r['height'] > 250, r); g.click('.recorre li >> nth=3 >> button'); ok('de la línea a la ficha', g.inner_text('.hoja h2') == 'Atlalilco' or g.locator('.ficha-est').count() == 1)
+    r = g.locator('.hoja').bounding_box(); ok('resaltar línea', g.locator('.recorre li').count() == 20 and r['width'] > 340 and r['height'] > 250, r); g.click('.recorre li >> nth=3 >> button'); ok('de la línea a la ficha', g.inner_text('.hoja h2') == 'Atlalilco' or g.locator('.ficha-est').count() == 1)
     g.click('text=Salir de aquí'); g.wait_for_timeout(50); ok('ficha a origen', g.evaluate('location.hash') == '#rutas' and 'Elige' not in g.inner_text('.parada.origen')); ok('sin errores', not g.err, g.err)
 
     print('Mapa: primera vista, giro y desplazamiento')
@@ -92,7 +105,7 @@ with sync_playwright() as p:
 
     print('Datos guardados dañados o viejos')
     for x in ('no json', 'null', '[]', '5', '{}', '[null,5,[1,2],{"origen":3}]', '"x"'):
-        g = nueva({k: x for k in ('anden-favs', 'anden-viaje', 'anden-recientes', 'anden-estaciones', 'anden-lugares', 'anden-ajustes')}); ok(f'abre con {x[:20]}', g.locator('.salida h2').count() == 1 and not g.err, g.err)
+        g = nueva({k: x for k in ('anden-favs', 'anden-viaje', 'anden-recientes', 'anden-estaciones', 'anden-lugares', 'anden-ajustes')}); ok(f'abre con {x[:20]}', g.locator('.en-inicio .enorme').count() == 1 and not g.err, g.err)
     g = nueva({'anden-favs': [['Pantitlán', 'Niños Héroes'], {'origen': 'Zapata', 'destino': 'Tacuba'}, ['Pantitlán', 'Niños Héroes']]}); ok('conserva favoritos de versiones anteriores', g.locator('.viajes li').count() == 2, g.inner_text('.viajes'))
 
     print('Pantallas, contraste y botones')
@@ -100,15 +113,17 @@ with sync_playwright() as p:
     for ancho, letra, modo in ((320, 1.3, 'claro'), (360, 1, 'oscuro'), (390, 1.15, 'claro'), (820, 1, 'claro'), (1366, 1, 'oscuro'), (1366, 1.3, 'claro')):
         g = nueva({**lleno, 'anden-ajustes': {'letra': letra, 'tema': modo}}, vp=(ancho, 700))
         for s in ('inicio', 'rutas', 'mapa', 'avisos', 'perfil'):
-            g.click(f'.barra a[href="#{s}"]'); g.wait_for_timeout(60)
+            g.evaluate(f"location.hash='{s}'"); g.wait_for_timeout(80)
             n = f'{s} a {ancho}px, letra {letra}, {modo}'
             ok(n + ': cabe', not g.evaluate("document.documentElement.scrollWidth>innerWidth||[...document.querySelectorAll('.pantalla')].some(m=>m.scrollWidth>m.clientWidth+1)"))
-            m = g.evaluate(CONTRASTE); ok(n + ': contraste', not m, m[:4]); m = g.evaluate(CHICOS); ok(n + ': botones', not m, m[:4])
+            m = g.evaluate(CONTRASTE); ok(n + ': contraste', not m, m[:4])
+            if s in ('inicio', 'rutas'): m = sobre_imagen(g); ok(n + ': contraste sobre la imagen', not m, m[:5])
+            m = g.evaluate(CHICOS); ok(n + ': botones', not m, m[:4])
         ok('sin errores', not g.err, g.err)
 
     print('Ubicación, compartir y sin internet')
     g = nueva(geolocation={'latitude': 19.4345, 'longitude': -99.1410}, permissions=['geolocation', 'clipboard-read', 'clipboard-write']); g.click('.parada.origen'); g.click('text=Estaciones cerca de mí'); g.wait_for_selector('.selector li small'); ok('estación más cercana', g.inner_text('.selector-lista li >> nth=0').startswith('Bellas Artes'), g.inner_text('.selector-lista li >> nth=0'))
-    g.click('.selector-lista li >> nth=0 >> button'); elegir(g, 'destino', 'coyoacan'); ver(g); g.evaluate('navigator.share=undefined'); g.click('text=Compartir'); g.wait_for_timeout(80); t = g.evaluate('navigator.clipboard.readText()'); ok('compartir copia la ruta', t.startswith('Bellas Artes a Coyoacán en Metro') and 'dirección' in t, t)
+    g.click('.selector-lista li >> nth=0 >> button'); elegir(g, 'destino', 'coyoacan'); ver(g); g.evaluate('navigator.share=undefined'); g.click('[aria-label="Compartir"]'); g.wait_for_timeout(80); t = g.evaluate('navigator.clipboard.readText()'); ok('compartir copia la ruta', t.startswith('Bellas Artes a Coyoacán en Metro') and 'dirección' in t, t)
     for nombre, soloGps, codigo, espera in (('sin red usa el GPS', True, 2, 'Bellas Artes'), ('sin permiso lo explica', False, 1, 'No diste permiso'), ('sin GPS ni red lo explica', False, 3, 'No se pudo obtener')):
         g = nueva(); g.evaluate("([s,c])=>{navigator.geolocation.getCurrentPosition=(si,no,o)=>setTimeout(()=>s&&o.enableHighAccuracy?si({coords:{latitude:19.4352,longitude:-99.1413}}):no({code:c}),30)}", [soloGps, codigo]); g.click('.parada.origen'); g.click('text=Estaciones cerca de mí'); g.wait_for_timeout(300); ok('ubicación: ' + nombre, espera in g.inner_text('.selector-lista')[:120], g.inner_text('.selector-lista')[:120])
     g = nueva(); g.evaluate("navigator.geolocation.getCurrentPosition=si=>setTimeout(()=>si({coords:{latitude:19.4352,longitude:-99.1413,accuracy:2000}}),30)"); g.click('.parada.origen'); g.click('text=Estaciones cerca de mí'); g.wait_for_timeout(300); t = g.inner_text('.selector-lista')

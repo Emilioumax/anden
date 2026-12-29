@@ -16,8 +16,10 @@ class Cromo extends WebChromeClient {
         app.lista = true;
         String respuesta = "";
         if (orden.equals("oscuro")) respuesta = app.noche() ? "1" : "0";
+        else if (orden.equals("margenes")) respuesta = app.margenes;
         r.confirm(respuesta);
         if (orden.startsWith("tema:")) app.tema(orden.equals("tema:oscuro"));
+        else if (orden.startsWith("tope:")) app.tope(Integer.parseInt(orden.substring(5), 16));
         else if (orden.startsWith("compartir:")) app.compartir(orden.substring(10));
         else if (orden.startsWith("ubicar:")) app.ubicar();
         else if (orden.equals("salir")) app.finish();

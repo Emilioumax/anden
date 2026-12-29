@@ -1,7 +1,6 @@
 import Icono, { Marca } from '../../componentes/Iconos.jsx';
 import { Cinta, Linea } from '../../componentes/Linea.jsx';
 import FormaViaje from '../../componentes/FormaViaje.jsx';
-import Plano from '../mapa/Plano.jsx';
 import { lineas, nombreDe, rotulo } from '../../datos.js';
 import { vigencia } from '../../routing/cierres.js';
 import { useApp } from '../../contexto.js';
@@ -11,8 +10,8 @@ const LUGARES = [['casa', 'Casa'], ['trabajo', 'Trabajo'], ['escuela', 'Escuela'
 export function Horario() {
   const { horario: h } = useApp();
   return (
-    <span className={`estado ${h.abierto ? 'si' : 'no'}`}>
-      {h.abierto ? `${h.cierraAntes ? 'Abierto, hoy cierra a las' : 'Abierto hasta las'} ${h.cierra}:00` : `Cerrado, abre a las ${h.abre}:00`}
+    <span className={`estado vidrio ${h.abierto ? 'si' : 'no'}`}>
+      {h.abierto ? `${h.cierraAntes ? 'Hoy cierra a las' : 'Abierto hasta las'} ${h.cierra}:00` : `Cerrado, abre a las ${h.abre}:00`}
     </span>
   );
 }
@@ -26,26 +25,22 @@ export default function Inicio() {
 
   return (
     <>
-      <header className="cabeza"><Marca /><h1>Andén</h1><Horario /></header>
-      <button type="button" className="ventana" aria-label="Abrir el mapa de la red" onClick={() => ir('mapa')}><Plano estatico /></button>
-      <div className="franja" />
-      <section className="salida">
-        <h2>¿A dónde vas?</h2>
-        <FormaViaje />
+      <div className="portada">
+        <header className="cabeza"><Marca /><h1>Andén</h1><Horario /></header>
+        <h2 className="enorme">¿A dónde vas?</h2>
+        <div className="aire" />
+        <section className="vidrio" aria-label="Tu viaje"><FormaViaje /></section>
         <button type="button" className="boton amarillo" onClick={() => verRutas()}>Ver rutas</button>
-      </section>
-      <section className="bloque">
-        <h2>Tus lugares</h2>
-        <div className="lugares">
+        <section className="lugares" aria-label="Tus lugares">
           {LUGARES.map(([k, t]) => (
-            <button key={k} type="button" className={lugares[k] ? '' : 'falta'}
+            <button key={k} type="button" className={`vidrio${lugares[k] ? ' puesto' : ''}`}
               onClick={() => (lugares[k] ? verRutas({ origen: viaje.origen === lugares[k] ? null : viaje.origen, destino: lugares[k] }) : abrirSelector(k))}>
-              <Icono n={k} /><b>{t}</b><small>{rotulo(lugares[k]) || 'Agregar'}</small>
+              <Icono n={k} lleno={!!lugares[k]} /><b>{t}</b><span className="oculto">{nombreDe(lugares[k]) || 'Agregar'}</span>
             </button>
           ))}
-        </div>
-      </section>
-      <section className="bloque">
+        </section>
+      </div>
+      <section className="bloque vidrio">
         <h2>Tus viajes</h2>
         {viajes.length === 0 && <p className="nota">Aquí aparecerán las rutas que consultes y las que guardes con la estrella.</p>}
         <ul className="viajes">
@@ -69,7 +64,7 @@ export default function Inicio() {
           ))}</div>
         )}
       </section>
-      <section className="bloque">
+      <section className="bloque vidrio">
         <h2>Servicio</h2>
         {cierres.avisos.slice(0, 2).map(a => (
           <a key={a.titulo} className="aviso-corto" href="#avisos">{a.linea ? <Linea id={String(a.linea)} /> : <Icono n="reloj" />}<b>{a.titulo}</b><Icono n="seguir" /></a>

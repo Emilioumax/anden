@@ -23,6 +23,7 @@ class Cliente extends WebViewClient {
         if ("/app.js".equals(ruta)) return "text/javascript";
         if ("/app.css".equals(ruta)) return "text/css";
         if ("/cierres.json".equals(ruta)) return "application/json";
+        if ("/dia.webp".equals(ruta) || "/noche.webp".equals(ruta)) return "image/webp";
         return null;
     }
 

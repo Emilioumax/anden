@@ -17,6 +17,7 @@ public class Principal extends Activity {
     WebView web;
     Marco marco;
     boolean lista; // la página ya respondió
+    String margenes = "0,0,0,0"; // arriba, derecha, abajo e izquierda, en pixeles
     final Ubicador ubicador = new Ubicador(this);
 
     @Override protected void onCreate(Bundle estado) {
@@ -76,6 +77,18 @@ public class Principal extends Activity {
         }
         if (marco != null) marco.setBackgroundColor(color);
         if (web != null) web.setBackgroundColor(color);
+    }
+
+    /** Antes de Android 15 la barra de estado no es transparente: se pinta del color de lo que queda debajo. */
+    void tope(int color) {
+        if (Build.VERSION.SDK_INT < 35) getWindow().setStatusBarColor(0xFF000000 | color);
+    }
+
+    void margenes(int arriba, int derecha, int abajo, int izquierda) {
+        String m = arriba + "," + derecha + "," + abajo + "," + izquierda;
+        if (m.equals(margenes)) return;
+        margenes = m;
+        if (web != null) web.evaluateJavascript("window.andenMargenes&&andenMargenes(" + m + ")", null);
     }
 
     boolean noche() { return (getResources().getConfiguration().uiMode & 0x30) == 0x20; }

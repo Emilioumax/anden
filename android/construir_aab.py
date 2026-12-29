@@ -51,7 +51,7 @@ if __name__ == '__main__':
     archivos = {'BundleConfig.pb': msj(1, msj(2, '1.18.1')), 'base/manifest/AndroidManifest.xml': nodo(c.manifiesto(precisa=False), True), 'base/resources.pb': recursos(), 'base/dex/classes.dex': c.compilar(),
         **{f'base/{r}': (c.AQUI / 'res' / n).read_bytes() for r, n in ARCHIVOS.items()},
         'base/res/mipmap-anydpi-v26/icono.xml': nodo(c.icono_adaptable(), True), 'base/res/xml/reglas.xml': nodo(c.reglas(), True),
-        'base/assets/www/index.html': c.pagina(web), **{f'base/assets/www/{n}': (web / n).read_bytes() for n in ('app.js', 'app.css', 'cierres.json')}}
+        'base/assets/www/index.html': c.pagina(web), **{f'base/assets/www/{n}': (web / n).read_bytes() for n in ('app.js', 'app.css', 'cierres.json', 'dia.webp', 'noche.webp')}}
     with zipfile.ZipFile(salida, 'w', zipfile.ZIP_DEFLATED) as z:
         for n, d in archivos.items(): e = zipfile.ZipInfo(n, (2026, 1, 1, 0, 0, 0)); e.compress_type = zipfile.ZIP_DEFLATED; z.writestr(e, d)
     firmar(salida); print('AAB', c.VERSION, f'(código {c.CODIGO}, Android {c.META})', salida.stat().st_size, 'bytes')

@@ -21,7 +21,7 @@ const Base = memo(function Base({ linea, ruta, cerrada, cortado, marcadas = '' }
         ))}
       </g>
       {ruta && <g className="recorrido">
-        {ruta.tramos.map((t, i) => <polyline key={`c${i}`} className="casco" points={mapa.tramos[t.linea][t.i]} />)}
+        {['halo', 'halo cerca'].map(h => <g key={h} className={h}>{ruta.tramos.map((t, i) => <polyline key={i} className={`l${t.linea}`} points={mapa.tramos[t.linea][t.i]} />)}</g>)}
         {ruta.tramos.map((t, i) => <g key={i} className={`via l${t.linea}`}><polyline points={mapa.tramos[t.linea][t.i]} /></g>)}
       </g>}
       {mapa.letreros.map(([id, x, y], i) => (!ruta && (!linea || linea === id)) && (
@@ -76,12 +76,12 @@ function marcas(ruta, seleccion) {
 }
 const Marcado = ({ m }) => (
   <g className={`marcado ${m.tipo}`} style={{ transform: `translate(${E[m.id].x}px,${E[m.id].y}px) scale(var(--px))` }}>
-    <circle r={m.tipo === 'cambio' ? 6 : 8.5} />{m.tipo !== 'cambio' && <circle className="centro" r="3" />}
+    <circle r={m.tipo === 'cambio' ? 7 : 8.5} />
     <text textAnchor={m.ancla}>{m.textos.map((t, i) => <tspan key={i} x={m.x} y={m.y + i * m.alto}>{t}</tspan>)}</text>
   </g>
 );
 
-export default function Plano({ estatico, ruta, linea, seleccion, motor, alElegir, margen, disposicion, control }) {
+export default function Plano({ ruta, linea, seleccion, motor, alElegir, margen, disposicion, control }) {
   const svg = useRef(null), v = useRef({ x: 0, y: 0, w: mapa.ancho }), tam = useRef([0, 0]), anima = useRef(0), dedos = useRef(new Map()), gesto = useRef(null);
   const lista = useMemo(() => marcas(ruta, seleccion), [ruta, seleccion]);
   const orillas = useRef(margen); orillas.current = margen;
@@ -89,11 +89,9 @@ export default function Plano({ estatico, ruta, linea, seleccion, motor, alElegi
   function pintar() {
     const s = svg.current, [an, al] = tam.current; if (!s || !an) return;
     const c = v.current, h = c.w * al / an;
-    if (!estatico) { // que la red nunca se pierda de vista
-      const m = .35;
-      c.x = Math.min(mapa.ancho - c.w * m, Math.max(-c.w * (1 - m), c.x));
-      c.y = Math.min(mapa.alto - h * m, Math.max(-h * (1 - m), c.y));
-    }
+    const m = .35; // que la red nunca se pierda de vista
+    c.x = Math.min(mapa.ancho - c.w * m, Math.max(-c.w * (1 - m), c.x));
+    c.y = Math.min(mapa.alto - h * m, Math.max(-h * (1 - m), c.y));
     s.setAttribute('viewBox', `${c.x} ${c.y} ${c.w} ${h}`);
     const escala = an / c.w;
     s.style.setProperty('--px', 1 / escala);
@@ -115,8 +113,9 @@ export default function Plano({ estatico, ruta, linea, seleccion, motor, alElegi
   // En tableta y computadora el panel flota abajo a la izquierda: se deja libre el lado que muestre más grande el mapa.
   function encuadrar(ids, suave, minimo, textos) {
     const [an, al] = tam.current; if (!an) return;
-    const { panel, ...resto } = orillas.current ?? {}, o = { arriba: 20, abajo: 20, izq: 20, der: 20, ...resto };
-    const alto = panel && svg.current.parentElement.querySelector('.hoja')?.offsetHeight;
+    const { panel, debajo, ...o } = orillas.current, hoja = svg.current.parentElement.querySelector('.hoja')?.offsetHeight ?? 0;
+    if (debajo) o.abajo += hoja; // en celular el panel va abajo, a todo lo ancho
+    const alto = panel && hoja;
     const lugares = [alto ? { ...o, izq: o.izq + panel } : o];
     if (alto) lugares.push({ ...o, abajo: alto + 48 });
     const libre = l => (an - l.izq - l.der) * Math.max(0, al - l.arriba - l.abajo);
@@ -146,7 +145,6 @@ export default function Plano({ estatico, ruta, linea, seleccion, motor, alElegi
   }
   function inicial(suave) {
     const [an] = tam.current;
-    if (estatico) return mover({ x: 236, y: 347, w: 612 }, false);
     if (ruta) return encuadrar(ruta.pasos.flatMap(p => p.ids), suave, 0, lista);
     if (linea) return encuadrar(lineas.find(l => l.id === linea).estaciones, suave);
     if (an < 700) return encuadrar(['observatorio', 'morelos', 'tlatelolco', 'zapata'], suave);
@@ -170,14 +168,13 @@ export default function Plano({ estatico, ruta, linea, seleccion, motor, alElegi
     const o = new ResizeObserver(mide); o.observe(svg.current); mide();
     return () => { o.disconnect(); cancelAnimationFrame(anima.current); };
   }, []);
-  useEffect(() => { if (!estatico && !primera.current) inicial(true); }, [ruta, linea]);
-  useEffect(() => { if (!estatico && !primera.current) acomodar.current(disposicion.startsWith('grande')); }, [disposicion]); // el panel cambió de lugar
-  useEffect(() => { if (seleccion && !estatico) encuadrar([seleccion], true, Math.min(v.current.w, tam.current[0] / .95)); }, [seleccion]);
+  useEffect(() => { if (!primera.current) inicial(true); }, [ruta, linea]);
+  useEffect(() => { if (!primera.current) acomodar.current(disposicion.startsWith('grande')); }, [disposicion]); // el panel cambió de lugar
+  useEffect(() => { if (seleccion) encuadrar([seleccion], true, Math.min(v.current.w, tam.current[0] / .95)); }, [seleccion]);
   useImperativeHandle(control, () => ({ acercar: f => mover(acercar(f)), todo: () => encuadrar(Object.keys(E), true) }));
 
   // La rueda necesita un escucha no pasivo para evitar que la página se desplace
   useEffect(() => {
-    if (estatico) return undefined;
     const s = svg.current, rueda = e => { e.preventDefault(); const r = s.getBoundingClientRect(); mover(acercar(Math.exp(e.deltaY * (e.ctrlKey ? .01 : .0016)), e.clientX - r.left, e.clientY - r.top), false); };
     s.addEventListener('wheel', rueda, { passive: false });
     return () => s.removeEventListener('wheel', rueda);
@@ -226,10 +223,9 @@ export default function Plano({ estatico, ruta, linea, seleccion, motor, alElegi
   }
 
   return (
-    <svg ref={svg} className="plano" preserveAspectRatio="xMinYMin meet" {...(estatico ? { 'aria-hidden': true } : {
-      role: 'group', tabIndex: 0, 'aria-label': 'Mapa de las 12 líneas. Usa las flechas para moverte y más o menos para acercar. También puedes buscar la estación por nombre.',
-      onPointerDown: baja, onPointerMove: mueve, onPointerUp: sube, onPointerCancel: sube, onKeyDown: tecla,
-    })}>
+    <svg ref={svg} className="plano" preserveAspectRatio="xMinYMin meet" role="group" tabIndex={0}
+      aria-label="Mapa de las 12 líneas. Usa las flechas para moverte y más o menos para acercar. También puedes buscar la estación por nombre."
+      onPointerDown={baja} onPointerMove={mueve} onPointerUp={sube} onPointerCancel={sube} onKeyDown={tecla}>
       <Base linea={ruta ? null : linea} ruta={ruta} cerrada={motor?.cerrada} cortado={motor?.cortado} marcadas={lista.map(m => m.id).join(' ')} />
       {lista.map(m => <Marcado key={m.id} m={m} />)}
     </svg>

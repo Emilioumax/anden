@@ -14,7 +14,7 @@ def web(carpeta):
     s = re.sub(r'\s*<link rel="(?:manifest|icon|apple-touch-icon)"[^>]*>', '', s)
     s, n = re.subn(r'(<meta http-equiv="Content-Security-Policy" content=")[^"]*', lambda m: m[1] + CSP, s)
     assert n == 1 and not re.search(r'<script(?![^>]*src=)|<style|style=', s), 'la página trae código en línea o le falta la política'
-    return {'index.html': s.encode(), **{n: (carpeta / n).read_bytes() for n in ('app.js', 'app.css', 'cierres.json')}}
+    return {'index.html': s.encode(), **{n: (carpeta / n).read_bytes() for n in ('app.js', 'app.css', 'cierres.json', 'dia.webp', 'noche.webp')}}
 
 _orientacion = lambda *xs: [f'UIInterfaceOrientation{x}' for x in xs]
 INFO = {

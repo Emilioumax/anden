@@ -1,5 +1,5 @@
 // Permite usar Andén sin internet, y también con señal que no responde (túneles, wifi saturado).
-const CACHE = 'anden-1.0.0';
+const CACHE = 'anden-1.1.0';
 const ESPERA = 2500; // milisegundos que se le dan a la red antes de usar lo guardado
 
 const pedir = async u => {
@@ -11,7 +11,7 @@ self.addEventListener('install', e => e.waitUntil((async () => {
   const c = await caches.open(CACHE), r = await pedir('./'), html = await r.clone().text();
   // Guarda lo que la página carga, sin depender de los nombres que genere la compilación
   const urls = [...html.matchAll(/(?:src|href)="([^"#]+)"/g)].map(m => new URL(m[1], self.registration.scope)).filter(u => u.origin === location.origin);
-  await Promise.all([...urls, new URL('cierres.json', self.registration.scope)].map(async u => c.put(u, await pedir(u))));
+  await Promise.all([...urls, ...['cierres.json', 'dia.webp', 'noche.webp'].map(n => new URL(n, self.registration.scope))].map(async u => c.put(u, await pedir(u))));
   await c.put('./', r);
   await self.skipWaiting();
 })()));

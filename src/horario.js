@@ -31,3 +31,13 @@ export function estadoHorario(fecha = new Date()) {
   const abre = f.minuto >= cierra * 60 ? apertura(enCDMX(new Date(fecha.getTime() + 864e5))) : hoyAbre;
   return { abierto, abre, cierra, cierraAntes, festivo: esFestivo(f), restan: abierto ? cierra * 60 - f.minuto : 0 };
 }
+
+// Después del anochecer y antes del amanecer en la Ciudad de México. Fórmula solar aproximada: se equivoca por un par de minutos.
+export function esDeNoche(fecha = new Date()) {
+  const { anio, mes, dia, minuto } = enCDMX(fecha), r = Math.PI / 180, lat = 19.43 * r;
+  const n = (Date.UTC(anio, mes - 1, dia) - Date.UTC(anio, 0, 0)) / 864e5, b = 2 * Math.PI * (n - 81) / 364;
+  const inclinacion = -23.44 * r * Math.cos(2 * Math.PI * (n + 10) / 365);
+  const mediodia = 756.5 - 9.87 * Math.sin(2 * b) + 7.53 * Math.cos(b) + 1.5 * Math.sin(b); // minutos desde las 0:00
+  const medioDia = 4 / r * Math.acos((Math.cos(90.83 * r) - Math.sin(lat) * Math.sin(inclinacion)) / (Math.cos(lat) * Math.cos(inclinacion)));
+  return minuto < mediodia - medioDia || minuto >= mediodia + medioDia;
+}

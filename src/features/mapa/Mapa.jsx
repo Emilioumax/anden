@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import Icono from '../../componentes/Iconos.jsx';
-import { Cinta, Linea, Lineas } from '../../componentes/Linea.jsx';
+import { Linea, Lineas, Tramos } from '../../componentes/Linea.jsx';
 import Plano from './Plano.jsx';
 import Ficha from '../estaciones/Ficha.jsx';
 import { lineas, nombreDe, porEstacion, porLinea, rotulo, terminales } from '../../datos.js';
@@ -23,38 +23,44 @@ export default function Mapa() {
   const grande = useMedio(ancha), deLado = useMedio(acostada);
   // En computadora la pantalla de rutas ya muestra el resumen junto al mapa
   const hoja = estacion ? 'ficha' : activa ? (grande && vista === 'rutas' ? null : 'ruta') : linea ? 'linea' : null;
-  const margen = grande ? { arriba: 90, abajo: 40, izq: 30, der: 70, panel: hoja ? 380 : 0 }
-    : deLado ? { arriba: 72, abajo: 16, izq: hoja ? 306 : 20, der: 68 }
-    : { arriba: 150, abajo: hoja === 'ficha' ? 370 : hoja === 'linea' ? 330 : hoja ? 175 : 40, izq: 20, der: 20 };
+  // El mapa llega hasta los bordes: se descuenta la barra de estado y la de secciones
+  const yo = useRef(null), [[sup, inf], setBordes] = useState([0, 0]);
+  useLayoutEffect(() => {
+    const medir = () => { const e = getComputedStyle(yo.current.parentElement), n = [parseFloat(e.paddingTop) || 0, parseFloat(e.paddingBottom) || 0]; setBordes(b => (b[0] === n[0] && b[1] === n[1] ? b : n)); };
+    medir(); addEventListener('resize', medir); return () => removeEventListener('resize', medir);
+  }, [vista, grande, deLado]);
+  const margen = grande ? { arriba: 90, abajo: 40, izq: 30, der: 70, panel: hoja ? 400 : 0 }
+    : deLado ? { arriba: sup + 92, abajo: inf + 36, izq: hoja ? 322 : 20, der: 72 }
+    : { arriba: sup + 156, abajo: inf + 40, izq: 20, der: 20, debajo: !!hoja };
 
   function verLinea(id) {
     setEstacion(null); setConRuta(false);
     setLinea(l => (l === id ? null : id));
   }
   return (
-    <section className={`mapa${hoja ? ' con-hoja' : ''}`} role={vista === 'mapa' ? 'main' : undefined} aria-label="Mapa">
+    <section ref={yo} className={`mapa${hoja ? ' con-hoja' : ''}`} role={vista === 'mapa' ? 'main' : undefined} aria-label="Mapa">
       {vista === 'mapa' && <h1 className="oculto">Mapa</h1>}
       <Plano ruta={activa} linea={linea} seleccion={estacion} motor={motor} margen={margen} disposicion={grande ? (activa && vista === 'rutas' ? 'grande-sin-panel' : 'grande') : deLado ? 'lado' : 'alto'} control={control} alElegir={setEstacion} />
       <div className="mapa-arriba">
-        <button type="button" className="buscador" onClick={() => abrirSelector('mapa')}><Icono n="buscar" />Buscar estación</button>
+        <button type="button" className="buscador vidrio" onClick={() => abrirSelector('mapa')}><Icono n="buscar" />Buscar estación</button>
         <div className="mapa-lineas" role="group" aria-label="Resaltar una línea">
           {lineas.map(l => <button key={l.id} type="button" aria-pressed={!activa && linea === l.id} onClick={() => verLinea(l.id)}><Linea id={l.id} /></button>)}
         </div>
       </div>
-      <div className="mapa-zoom">
+      <div className="mapa-zoom vidrio">
         <button type="button" aria-label="Acercar" onClick={() => control.current.acercar(.6)}><Icono n="mas" /></button>
         <button type="button" aria-label="Alejar" onClick={() => control.current.acercar(1.65)}><Icono n="menos" /></button>
         <button type="button" aria-label="Ver toda la red" onClick={() => control.current.todo()}><Icono n="ajustar" /></button>
       </div>
       {hoja && (
-        <div className={`hoja hoja-${hoja}`} key={estacion ?? hoja}>
+        <div className={`hoja vidrio hoja-${hoja}`} key={estacion ?? hoja}>
           {hoja === 'ficha' && <Ficha id={estacion} />}
           {hoja === 'ruta' && (
             <>
               <h2>{rotulo(viaje.origen)} a {rotulo(viaje.destino)}</h2>
               <button type="button" className="redondo" aria-label="Quitar la ruta del mapa" onClick={() => setConRuta(false)}><Icono n="cerrar" /></button>
-              <Cinta ruta={activa} />
-              <p className="hoja-pie"><b>{activa.minutos} min</b><button type="button" className="enlace" onClick={() => ir('rutas')}>Ver paso a paso</button></p>
+              <Tramos ruta={activa} />
+              <p className="hoja-pie"><b>{activa.minutos} min</b><button type="button" className="boton" onClick={() => ir('rutas')}>Ver paso a paso</button></p>
             </>
           )}
           {hoja === 'linea' && (

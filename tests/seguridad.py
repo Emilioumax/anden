@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright
 Z = zipfile.ZipFile(sys.argv[1]); BASE = 'https://appassets.androidplatform.net/'; fallas = []
 dexs = Z.read('classes.dex').decode('latin-1'); java = (Path(__file__).parent.parent / 'android/java/mx/anden/app/Cliente.java').read_text(encoding='utf-8')
 CAB = {k: v for k, v in re.findall(r'h\.put\("([^"]+)", "([^"]+)"\)', java) if v in dexs}   # solo las que de verdad están en el APK
-TIPO = {'html': 'text/html', 'js': 'text/javascript', 'css': 'text/css', 'json': 'application/json'}
+TIPO = {'html': 'text/html', 'js': 'text/javascript', 'css': 'text/css', 'json': 'application/json', 'webp': 'image/webp'}
 def ok(que, si, extra=''):
     print(('  bien  ' if si else '  FALLA ') + que, str(extra)[:160] if not si else ''); si or fallas.append(que)
 print('cabeceras de seguridad en el APK:', len(CAB))
@@ -14,7 +14,7 @@ with sync_playwright() as p:
     b = p.chromium.launch(); fuera = []
     def abrir(cierres=None, guardado=None, **k):
         c = b.new_context(viewport={'width': 390, 'height': 844}, **k); g = c.new_page(); g.err = []; g.on('pageerror', lambda e: g.err.append(str(e)))
-        c.add_init_script("window.ordenes=[];window.prompt=(a,b)=>{ordenes.push(b);return b==='oscuro'?'0':''};" + ''.join(f"localStorage.setItem({json.dumps(q)},{json.dumps(v)});" for q, v in (guardado or {}).items()))
+        c.add_init_script("window.ordenes=[];window.prompt=(a,b)=>{ordenes.push(b);return b==='oscuro'?'0':b==='margenes'?'60,0,48,0':''};" + ''.join(f"localStorage.setItem({json.dumps(q)},{json.dumps(v)});" for q, v in (guardado or {}).items()))
         def sirve(r):
             u = r.request.url
             if not u.startswith(BASE): fuera.append(u); return r.fulfill(status=200, body='ok', headers={'access-control-allow-origin': '*'})
@@ -29,6 +29,9 @@ with sync_playwright() as p:
     g.click('.boton.amarillo'); g.wait_for_selector('.opciones'); ok('calcula rutas', '41 min' in g.inner_text('.opciones')); g.click('text=Ver mapa'); g.wait_for_timeout(500)
     ok('el mapa se dibuja', g.locator('.marcado').count() == 3 and g.evaluate("getComputedStyle(document.querySelector('.marcado')).transform") != 'none'); ok('tipografía propia', g.evaluate("document.fonts.check('700 16px \"Fira Sans\"')")); ok('sin errores', not g.err, g.err)
     g.evaluate('andenAtras()'); g.wait_for_selector('.app.en-inicio'); g.click('.parada.origen'); g.evaluate('andenAtras()'); g.wait_for_timeout(100); ok('botón atrás', g.locator('.selector').count() == 0); g.evaluate('andenAtras()'); ok('atrás en inicio sale', g.evaluate('ordenes[ordenes.length-1]') == 'salir')
+
+    g = abrir(); ok('la imagen de fondo carga', g.evaluate("document.querySelector('.escena img').decode().then(()=>true,()=>false)")); ok('deja libres las barras de Android', g.evaluate("getComputedStyle(document.querySelector('.app')).paddingTop") == '60px')
+    g.evaluate('andenMargenes(0,48,0,80)'); ok('y se reacomoda al girar', g.evaluate("getComputedStyle(document.querySelector('.app')).padding.split(' ')[0]") == '0px' and g.evaluate("getComputedStyle(document.querySelector('.app')).paddingLeft") == '80px')
 
     print('Código inyectado'); g = abrir()
     prueba = lambda js: g.evaluate('(js)=>{window.__x=0;try{(0,Function)}catch{};' + js + ";return new Promise(r=>setTimeout(()=>r(window.__x),250))}", '')
@@ -53,7 +56,7 @@ with sync_playwright() as p:
         ok(n, g.locator('.por-linea li').count() == 12 and not g.evaluate('window.__x') and not g.locator('a[href^="javascript"]').count() and g.locator('.avisos li').count() <= 50 and not g.err, (g.err, g.locator('.avisos li').count()))
 
     print('Datos guardados maliciosos'); g = abrir(guardado={k: json.dumps({'__proto__': {'x': 1}, 'origen': malo, 'casa': malo, 'tema': malo, 'letra': 1e9}) for k in ('anden-favs', 'anden-viaje', 'anden-lugares', 'anden-ajustes', 'anden-estaciones', 'anden-recientes')})
-    ok('no rompen la app ni contaminan objetos', g.locator('.salida h2').count() == 1 and g.evaluate('({}).x===undefined') and not g.err, g.err)
+    ok('no rompen la app ni contaminan objetos', g.locator('.enorme').count() == 1 and g.evaluate('({}).x===undefined') and not g.err, g.err)
     g = abrir(guardado={'anden-lugares': json.dumps({'casa': 'coyoacan'}), 'anden-favs': json.dumps([['pantitlan', 'universidad']])}); g.click('.barra a[href="#perfil"]'); g.wait_for_selector('.app.en-perfil'); q = g.locator('text=Borrar todos mis datos')
     if q.count(): q.click(); antes = g.evaluate("localStorage.getItem('anden-lugares')"); g.click('text=Toca otra vez'); g.wait_for_timeout(80); ok('borrar todos los datos pide confirmar y limpia', 'coyoacan' in antes and 'coyoacan' not in g.evaluate('JSON.stringify(localStorage)') and 'pantitlan' not in g.evaluate('JSON.stringify(localStorage)'))
     else: ok('existe borrar todos los datos', False)

@@ -14,3 +14,13 @@ export function Cinta({ ruta }) {
     </span>
   );
 }
+
+// Los tramos del viaje: barra proporcional al tiempo y, debajo, la línea y sus minutos.
+export const minutosDe = p => Math.max(1, Math.round(p.segundos / 60));
+export function Tramos({ ruta }) {
+  return (
+    <ul className="tramos">
+      {ruta.pasos.map((p, i) => <li key={i} className={`l${p.linea}`} style={{ flexGrow: p.segundos }}><i /><span><Linea id={p.linea} />{minutosDe(p)} min</span></li>)}
+    </ul>
+  );
+}

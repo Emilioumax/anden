@@ -1,7 +1,7 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { crearMotor } from './routing/motor.js';
 import { vigentes } from './routing/cierres.js';
-import { enCDMX, estadoHorario } from './horario.js';
+import { enCDMX, esDeNoche, estadoHorario } from './horario.js';
 import { datos, nombreDe } from './datos.js';
 import { limpiezas, useGuardado } from './guardado.js';
 import { Contexto } from './contexto.js';
@@ -16,6 +16,9 @@ import Perfil from './features/perfil/Perfil.jsx';
 
 const VISTAS = { inicio: 'Inicio', mapa: 'Mapa', rutas: 'Rutas', avisos: 'Avisos', perfil: 'Perfil' };
 const leerVista = () => { const h = location.hash.slice(1); return VISTAS[h] ? h : 'inicio'; };
+const medio = matchMedia('(prefers-color-scheme: dark)');
+const oscuroDelSistema = () => { const visor = document.documentElement.dataset.theme; return enApk ? nativo('oscuro') === '1' : visor ? visor === 'dark' : medio.matches; };
+const CIELO = { claro: '#87a8c5', oscuro: '#142462' }; // color de arriba de dia.webp y noche.webp, para la barra del sistema
 const TITULOS = { origen: '¿De dónde sales?', destino: '¿A dónde vas?', casa: 'Estación de tu casa', trabajo: 'Estación de tu trabajo', escuela: 'Estación de tu escuela', mapa: 'Buscar estación' };
 
 export default function App() {
@@ -72,23 +75,13 @@ export default function App() {
   const motor = useMemo(() => crearMotor(datos, cierres), [cierres]);
   const horario = useMemo(() => estadoHorario(ahora), [ahora]);
 
-  // Tema y tamaño de letra
+  const [delSistema, setDelSistema] = useState(oscuroDelSistema);
   useEffect(() => {
-    const raiz = document.documentElement, medio = matchMedia('(prefers-color-scheme: dark)');
-    const aplicar = () => {
-      const visor = raiz.dataset.theme;
-      const oscuro = ajustes.tema === 'sistema' ? (enApk ? nativo('oscuro') === '1' : visor ? visor === 'dark' : medio.matches) : ajustes.tema === 'oscuro';
-      raiz.dataset.modo = oscuro ? 'oscuro' : 'claro';
-      nativo(`tema:${raiz.dataset.modo}`);
-      raiz.style.fontSize = `${ajustes.letra * 100}%`;
-      document.querySelector('meta[name=theme-color]')?.setAttribute('content', oscuro ? '#0c1226' : '#ffffff');
-    };
-    aplicar();
-    medio.addEventListener('change', aplicar);
-    const mira = new MutationObserver(aplicar);
-    mira.observe(raiz, { attributes: true, attributeFilter: ['data-theme'] });
-    return () => { medio.removeEventListener('change', aplicar); mira.disconnect(); };
-  }, [ajustes.tema, ajustes.letra]);
+    const mirar = () => setDelSistema(oscuroDelSistema()), mira = new MutationObserver(mirar);
+    medio.addEventListener('change', mirar);
+    mira.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    return () => { medio.removeEventListener('change', mirar); mira.disconnect(); };
+  }, []);
 
   const { origen, destino } = viaje;
   const rutas = useMemo(() => (origen && destino ? motor.rutas(origen, destino) : []), [motor, origen, destino]);
@@ -101,6 +94,18 @@ export default function App() {
     : motor.cerrada(origen) ? `${nombreDe(origen)} está cerrada. Elige otra estación de salida.`
     : motor.cerrada(destino) ? `${nombreDe(destino)} está cerrada. Elige otra estación de llegada.`
     : !ruta ? 'No hay ruta en Metro con los cierres registrados.' : '';
+
+  // Apariencia y tamaño de letra. En automático se oscurece si el celular lo pide o si ya es de noche en la ciudad.
+  const oscuro = ajustes.tema === 'sistema' ? delSistema || esDeNoche(ahora) : ajustes.tema === 'oscuro';
+  const conEscena = vista === 'inicio' || vista === 'rutas', modo = oscuro ? 'oscuro' : 'claro';
+  useLayoutEffect(() => {
+    const raiz = document.documentElement, tope = conEscena ? CIELO[modo] : oscuro ? '#0c1226' : '#ffffff';
+    raiz.dataset.modo = modo;
+    raiz.style.fontSize = `${ajustes.letra * 100}%`; raiz.dataset.letra = ajustes.letra > 1 ? 'grande' : 'normal';
+    document.querySelector('meta[name=theme-color]')?.setAttribute('content', tope);
+    nativo(`tema:${modo}`);
+    if (enApk) nativo(`tope:${tope.slice(1)}`);
+  }, [modo, oscuro, conEscena, ajustes.letra]);
 
   const avisar = useCallback(t => { setAviso(t); clearTimeout(reloj.current); reloj.current = setTimeout(() => setAviso(''), 3500); }, []);
   const verRutas = useCallback(v => {
@@ -167,8 +172,9 @@ export default function App() {
 
   return (
     <Contexto.Provider value={ctx}>
-      <div className={`app en-${vista}`}>
-        <nav className="barra" aria-label="Secciones">
+      <div className={`app en-${vista}${conEscena ? ' con-escena' : ''}${vista === 'rutas' && ruta ? ' sin-barra' : ''}`}>
+        {conEscena && <div className="escena" aria-hidden="true"><img src={oscuro ? './noche.webp' : './dia.webp'} alt="" /></div>}
+        <nav className="barra vidrio" aria-label="Secciones">
           {Object.entries(VISTAS).map(([k, t]) => (
             <a key={k} href={`#${k}`} aria-current={k === vista ? 'page' : undefined}>
               <Icono n={k} /><span>{t}</span>

@@ -133,5 +133,5 @@ if __name__ == '__main__':
     web, salida = Path(sys.argv[1]), Path(sys.argv[2])
     res = AQUI / 'res'; archivos = [('AndroidManifest.xml', xml(manifiesto()), False), ('classes.dex', compilar(), False), ('resources.arsc', recursos(), True),
         ('res/mipmap-xxxhdpi-v4/icono.png', (res / 'icono.png').read_bytes(), True), ('res/mipmap-xxxhdpi-v4/icono_frente.png', (res / 'icono_frente.png').read_bytes(), True), ('res/mipmap-anydpi-v26/icono.xml', xml(icono_adaptable()), False), ('res/xml/reglas.xml', xml(reglas()), False),
-        ('assets/www/index.html', pagina(web), False)] + [(f'assets/www/{n}', (web / n).read_bytes(), False) for n in ('app.js', 'app.css', 'cierres.json')]
+        ('assets/www/index.html', pagina(web), False)] + [(f'assets/www/{n}', (web / n).read_bytes(), False) for n in ('app.js', 'app.css', 'cierres.json', 'dia.webp', 'noche.webp')]
     salida.write_bytes(firmar(*zip_(archivos))); print('APK', VERSION, f'(código {CODIGO})', salida.stat().st_size, 'bytes')

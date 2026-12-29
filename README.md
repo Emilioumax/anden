@@ -1,4 +1,4 @@
-# Andén 1.0.0
+# Andén 1.1.0
 
 App no oficial para planear viajes en el Metro de la Ciudad de México.
 
@@ -120,6 +120,7 @@ impide que otra página muestre la app dentro de la suya, y no se puede poner de
 - `scripts/crear_mapa.py`: genera el plano esquemático.
 - `scripts/crear_iconos.py`: genera los iconos de la web, Android, iPhone y las tiendas.
 - `scripts/crear_paginas.py`: genera el aviso de privacidad y la página de ayuda desde `src/data/`.
+- `public/dia.webp` y `public/noche.webp`: el andén de fondo. Es un dibujo propio, hecho con `scripts/escena/`; no es una estación real.
 - `scripts/crear_tienda.py`: genera las fichas y las imágenes de `tienda/` a partir de capturas reales de cada teléfono.
 
 La navegación usa el hash de la dirección (`#mapa`), sin React Router: son cinco pantallas y así hay una dependencia menos.
