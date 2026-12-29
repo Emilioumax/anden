@@ -102,12 +102,16 @@ def zip_(archivos):
         cuerpo += struct.pack('<I', 0x04034b50) + comun + struct.pack('<H', len(extra)) + n + extra + z
     return cuerpo, central, len(archivos)
 
+def privado(ruta, datos):
+    """Archivo que solo puede leer quien lo creó."""
+    with open(os.open(ruta, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), 'wb') as h: h.write(datos)
+
 def firma():
     d = AQUI / 'firma'; f, c = d / 'anden.p12', d / 'clave.txt'
     if not f.exists():
         d.mkdir(exist_ok=True); clave = secrets.token_urlsafe(18); k = rsa.generate_private_key(65537, 2048); n = x509.Name([x509.NameAttribute(x509.NameOID.COMMON_NAME, 'Anden')]); hoy = datetime.datetime.now(datetime.timezone.utc)
         cert = x509.CertificateBuilder().subject_name(n).issuer_name(n).public_key(k.public_key()).serial_number(x509.random_serial_number()).not_valid_before(hoy - datetime.timedelta(1)).not_valid_after(hoy + datetime.timedelta(365 * 30)).sign(k, hashes.SHA256())
-        f.write_bytes(pkcs12.serialize_key_and_certificates(b'anden', k, cert, None, ser.BestAvailableEncryption(clave.encode()))); c.write_text(clave)
+        privado(f, pkcs12.serialize_key_and_certificates(b'anden', k, cert, None, ser.BestAvailableEncryption(clave.encode()))); privado(c, clave.encode())
     # La contraseña puede vivir fuera de esta carpeta: variable ANDEN_CLAVE, clave.txt o escrita al momento
     clave = os.environ.get('ANDEN_CLAVE') or (c.read_text() if c.exists() else getpass.getpass('Contraseña de la firma: '))
     k, cert, _ = pkcs12.load_key_and_certificates(f.read_bytes(), clave.strip().encode()); return k, cert

@@ -15,7 +15,8 @@ import Avisos from './features/avisos/Avisos.jsx';
 import Perfil from './features/perfil/Perfil.jsx';
 
 const VISTAS = { inicio: 'Inicio', mapa: 'Mapa', rutas: 'Rutas', avisos: 'Avisos', perfil: 'Perfil' };
-const leerVista = () => { const h = location.hash.slice(1); return VISTAS[h] ? h : 'inicio'; };
+const esVista = v => Object.keys(VISTAS).includes(v); // VISTAS[v] daría por buenas palabras como "constructor"
+const leerVista = () => { const h = location.hash.slice(1); return esVista(h) ? h : 'inicio'; };
 const medio = matchMedia('(prefers-color-scheme: dark)');
 const oscuroDelSistema = () => { const visor = document.documentElement.dataset.theme; return enApk ? nativo('oscuro') === '1' : visor ? visor === 'dark' : medio.matches; };
 const CIELO = { claro: '#87a8c5', oscuro: '#142462' }; // color de arriba de dia.webp y noche.webp, para la barra del sistema
@@ -152,7 +153,7 @@ export default function App() {
   useEffect(() => {
     if (!enIphone) return undefined;
     document.documentElement.dataset.app = 'iphone';
-    window.andenIr = v => { if (VISTAS[v]) { document.querySelector('dialog[open]')?.close(); ir(v); } };
+    window.andenIr = v => { if (esVista(v)) { document.querySelector('dialog[open]')?.close(); ir(v); } };
     return () => { delete window.andenIr; };
   }, [ir]);
   useEffect(() => { if (enIphone) nativo(`seccion:${vista}`); }, [vista]);

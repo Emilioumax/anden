@@ -1,4 +1,4 @@
-# Andén 1.1.0
+# Andén 1.1.1
 
 App no oficial para planear viajes en el Metro de la Ciudad de México.
 
@@ -29,13 +29,14 @@ Todo lo que piden las fichas está en `tienda/`: textos, respuestas a los formul
 
 1. Escribe tu nombre, correo y sitio en `src/data/contacto.json`, y ejecuta `python scripts/crear_paginas.py`. Aparecen en la app,
    en el aviso de privacidad y en la página de ayuda.
-2. Compila (`npm run build`), pasa `dist/` a `listo-para-publicar/` y genera de nuevo los paquetes de Android y iPhone.
+2. Compila con `npm run compilar`: deja la web en `listo-para-publicar/`. Después genera de nuevo los paquetes de Android y iPhone.
 3. Ejecuta `python scripts/revisar_tiendas.py`: dice qué falta. Si cambias textos o pantallas, antes baja las capturas de la rama `capturas` de GitHub (las hacen las pruebas automáticas) y ejecuta `python scripts/crear_tienda.py carpeta-de-capturas`.
 4. Sube los cambios a https://github.com/Emilioumax/anden. En la pestaña Actions:
    - **Revisar para las tiendas** corre con cada cambio: valida el AAB con la herramienta de Google, abre la app en Android 16, la compila
      con Xcode y la abre en un iPhone y un iPad simulados. Deja capturas.
-   - **Publicar el sitio** sube la versión web, el aviso de privacidad y la ayuda a GitHub Pages. Se inicia a mano.
-     Antes, en Settings > Pages, elige GitHub Actions como origen.
+   - **Publicar el sitio** sube la versión web, el aviso de privacidad y la ayuda a GitHub Pages, y la abre con y sin internet. Se inicia a mano.
+   - Las dos empiezan por **Revisar el origen**: vuelve a compilar `src/` y se detiene si `listo-para-publicar/` no es exactamente lo mismo,
+     o si alguna dependencia tiene una falla conocida.
 5. Sigue `tienda/google-play/formularios.md` y `tienda/app-store/formularios.md`.
 
 La llave de firma no se sube: `.gitignore` la excluye. No la agregues a mano.
@@ -110,6 +111,15 @@ Si se pierden, para actualizar habría que desinstalar la app.
 ### Al publicar la versión web
 Usa https y, si el alojamiento lo permite, agrega el encabezado `Content-Security-Policy: frame-ancestors 'none'`:
 impide que otra página muestre la app dentro de la suya, y no se puede poner desde el HTML.
+
+## Seguridad
+Se revisó el 29 de diciembre de 2026 con la guía de Cloudflare (`cloudflare/security-audit-skill`). Lo que hay que conservar:
+- En `.github/workflows/`, las acciones y los programas ajenos van fijados por su huella. La tarea que publica el sitio no instala nada de terceros.
+- Las tareas que usan programas de terceros no tienen permiso de escribir. Lo que entregan pasa por `.github/pasar_capturas.py`.
+- Si algo elige una sección o un ajuste con texto de la dirección o del almacenamiento, compáralo con una lista cerrada. `tests/ataque.py` lo prueba.
+- La web comparte su almacenamiento con cualquier otra página de `emilioumax.github.io`. Publica ahí solo proyectos de confianza, o usa un dominio propio.
+
+    python tests/ataque.py listo-para-publicar enlaces    # también: guardado, lista
 
 ## Estructura
 - `src/routing/`: cálculo de rutas (Dijkstra) y cierres, sin React.

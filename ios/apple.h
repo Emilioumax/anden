@@ -21,6 +21,9 @@ extern id objc_getClass(const char *);
 #undef nil
 #define nil ((id)0)
 #endif
+#ifndef NULL
+#define NULL ((void *)0)
+#endif
 #define C(n) ((Class)objc_getClass(#n))
 #define CUMPLE(...)
 typedef struct { CGFloat x, y; } CGPoint; typedef struct { CGFloat width, height; } CGSize; typedef struct { CGPoint origin; CGSize size; } CGRect;
@@ -37,11 +40,13 @@ __attribute__((objc_root_class)) @interface NSObject { Class isa; }
 @end
 // Foundation
 @interface NSString : NSObject + (id)stringWithFormat:(NSString *)f, ...; - (BOOL)isEqualToString:(NSString *)s; - (BOOL)hasPrefix:(NSString *)s; - (NSString *)substringFromIndex:(NSUInteger)i; - (NSUInteger)length; - (NSString *)stringByAppendingString:(NSString *)s; - (NSInteger)integerValue; @end
-@interface NSURL : NSObject + (id)URLWithString:(NSString *)s; - (NSString *)scheme; - (NSString *)host; - (NSString *)path; - (NSURL *)URLByAppendingPathComponent:(NSString *)s; @end
+@interface NSURL : NSObject + (id)URLWithString:(NSString *)s; - (NSString *)scheme; - (NSString *)host; - (NSString *)path; - (NSURL *)URLByAppendingPathComponent:(NSString *)s; - (BOOL)setResourceValue:(id)v forKey:(NSString *)k error:(id *)e; @end
+@interface NSNumber : NSObject + (id)numberWithBool:(BOOL)b; @end
 @interface NSDictionary : NSObject + (id)dictionary; - (id)objectForKey:(id)k; @end
 @interface NSMutableDictionary : NSDictionary - (void)setObject:(id)o forKey:(id)k; @end
 @interface NSArray : NSObject + (id)arrayWithObject:(id)o; - (id)lastObject; - (id)objectAtIndex:(NSUInteger)i; @end
 @interface NSMutableArray : NSArray + (id)array; - (void)addObject:(id)o; @end
+@interface NSFileManager : NSObject + (NSFileManager *)defaultManager; - (NSArray *)URLsForDirectory:(NSUInteger)d inDomains:(NSUInteger)m; - (BOOL)createDirectoryAtURL:(NSURL *)u withIntermediateDirectories:(BOOL)i attributes:(id)a error:(id *)e; @end
 @interface NSData : NSObject + (id)data; + (id)dataWithContentsOfURL:(NSURL *)u; @end
 @interface NSBundle : NSObject + (NSBundle *)mainBundle; - (NSURL *)resourceURL; @end
 @interface NSURLRequest : NSObject + (id)requestWithURL:(NSURL *)u; - (NSURL *)URL; @end

@@ -37,13 +37,16 @@ static const char *txt(id s) { return s ? (const char *)((NSObject *)s)->d[0] : 
     u->d[0] = strndup(u->s, p - u->s); p++; if (!strncmp(p, "//", 2)) { p += 2; size_t l = strcspn(p, "/"); u->d[1] = strndup(p, l); p += l; } char *r = strdup(p); r[strcspn(r, "?#")] = 0; u->d[2] = r; return u; }
 - (NSString *)scheme { return cad(d[0]); } - (NSString *)host { return d[1] && *(char *)d[1] ? cad(d[1]) : nil; } - (NSString *)path { return cad(d[2]); }
 - (NSURL *)URLByAppendingPathComponent:(NSString *)x { char b[900]; snprintf(b, sizeof b, "%s/%s", s, txt(x)); return [C(NSURL) URLWithString:cad(b)]; }
+- (BOOL)setResourceValue:(id)v forKey:(NSString *)k error:(id *)e { anota("marca=%s:%s=%g ", (char *)d[2], txt(k), ((NSObject *)v)->n[0]); return YES; }
 @end
+@implementation NSNumber + (id)numberWithBool:(BOOL)b { NSNumber *x = [self new]; x->n[0] = b; return x; } @end
 @implementation NSDictionary + (id)dictionary { NSObject *o = [self new]; o->d[0] = calloc(40, sizeof(id)); return o; } - (id)objectForKey:(id)q { id *t = d[0]; for (int i = 0; i < n[0]; i++) if ([t[2 * i] isEqualToString:q]) return t[2 * i + 1]; return nil; } @end
 @implementation NSMutableDictionary - (void)setObject:(id)o forKey:(id)q { if (!o || !q) { ok("diccionario con nil", 0); abort(); } id *t = d[0]; int i = n[0]++; t[2 * i] = q; t[2 * i + 1] = o; } @end
 @implementation NSArray + (id)arrayWithObject:(id)x { NSArray *a = [self new]; a->d[0] = calloc(20, sizeof(id)); ((id *)a->d[0])[0] = x; a->n[0] = 1; return a; } - (id)lastObject { return n[0] ? ((id *)d[0])[(int)n[0] - 1] : nil; }
 - (id)objectAtIndex:(NSUInteger)i { if (i >= n[0]) { ok("índice fuera del arreglo", 0); abort(); } return ((id *)d[0])[i]; } @end
 @implementation NSMutableArray + (id)array { NSArray *a = [self new]; a->d[0] = calloc(20, sizeof(id)); return a; } - (void)addObject:(id)o { ((id *)d[0])[(int)n[0]++] = o; } @end
 @implementation NSData + (id)data { return [self new]; } + (id)dataWithContentsOfURL:(NSURL *)u { FILE *f = fopen(u->d[2], "rb"); if (!f) return nil; NSData *x = [self new]; fseek(f, 0, SEEK_END); x->n[0] = ftell(f); fclose(f); return x; } @end
+@implementation NSFileManager + (NSFileManager *)defaultManager { return [self new]; } - (NSArray *)URLsForDirectory:(NSUInteger)x inDomains:(NSUInteger)m { return [C(NSArray) arrayWithObject:[C(NSURL) URLWithString:cad(x == 5 && m == 1 ? "file:///casa/Library" : "file:///otra")]]; } - (BOOL)createDirectoryAtURL:(NSURL *)u withIntermediateDirectories:(BOOL)i attributes:(id)a error:(id *)e { anota("carpeta=%s ", (char *)u->d[2]); return YES; } @end
 @implementation NSBundle + (NSBundle *)mainBundle { return [self new]; } - (NSURL *)resourceURL { char b[600]; snprintf(b, sizeof b, "file://%s", raiz); return [C(NSURL) URLWithString:cad(b)]; } @end
 @implementation NSURLRequest + (id)requestWithURL:(NSURL *)x { NSURLRequest *r = [self new]; r->d[0] = x; return r; } - (NSURL *)URL { return d[0]; } @end
 @implementation NSHTTPURLResponse - (id)initWithURL:(NSURL *)u statusCode:(NSInteger)x HTTPVersion:(NSString *)v headerFields:(NSDictionary *)h { n[0] = x; d[0] = h; return self; } @end
@@ -97,7 +100,8 @@ int main(int n, char **v) {
     printf("Arranque\n"); ok("arranca", [[Delegado new] application:nil didFinishLaunchingWithOptions:nil]);
     Escena *e = abre(NULL); Pantalla *p = delegado_barra;
     int bien = hay("raiz=Pantalla") && hay("escena=UIWindowScene") && hay("esquema=anden") && hay("ajuste=2") && hay("carga=anden://app/index.html#inicio") && hay("visible"); char copia[8192]; strcpy(copia, bitacora);
-    ok("abre la app incluida en una escena", bien); strcpy(bitacora, copia);
+    int fuera = strstr(copia, "marca=/casa/Library/WebKit:NSURLIsExcludedFromBackupKey=1") && strstr(copia, "marca=") < strstr(copia, "carga=");
+    ok("abre la app incluida en una escena", bien); ok("lo guardado queda fuera de las copias, desde antes de cargar", fuera); strcpy(bitacora, copia);
     ok("barra nativa con las cinco secciones", hay("boton=Inicio/house.fill boton=Mapa/map.fill boton=Rutas/tram.fill boton=Avisos/exclamationmark.triangle.fill boton=Perfil/person.fill") && hay("elegida=Inicio"));
     [p viewDidLayoutSubviews]; ok("la página ocupa toda la pantalla y sabe cuánto tapa la barra", hay("UITabBar=0,761,390,83") && hay("WKWebView=0,0,390,844") && hay("oculta=0") && hay("margen=49")); for (int k = 0; k < 9; k++) { [p viewDidLayoutSubviews]; if (k < 8) { if (hay("margen")) break; bitacora[0] = 0; } } ok("al reacomodar varias veces nada cambia", hay("UITabBar=0,761,390,83") && !hay("margen"));
     Escena *otra = [Escena new]; [otra scene:[C(UIScene) new] willConnectToSession:nil options:nil]; ok("ignora escenas de otro tipo", ![otra window] && !hay("raiz"));

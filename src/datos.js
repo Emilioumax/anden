@@ -5,7 +5,7 @@ import conexiones from './data/conexiones.json';
 import mapa from './data/mapa.json';
 import { limpiar } from './routing/motor.js';
 
-export const VERSION = '1.1.0';
+export const VERSION = '1.1.1';
 export const DATOS_AL = '25 de diciembre de 2026';
 export const datos = { lineas, estaciones, andenes, conexiones };
 export { lineas, mapa };

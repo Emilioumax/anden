@@ -1,18 +1,38 @@
 # Publica la versión web, el aviso de privacidad y la página de ayuda en GitHub Pages. Se activa a mano desde la pestaña Actions.
+# Las acciones van fijadas por su huella: aunque alguien cambie una versión ajena, aquí corre siempre la misma.
 name: Publicar el sitio
 on: workflow_dispatch
-permissions: { contents: read, pages: write, id-token: write }
+permissions: {}   # cada tarea pide solo lo suyo
 jobs:
+  origen:
+    uses: ./.github/workflows/origen.yml
+    permissions: { contents: read }
+  # La única tarea que puede publicar: no instala nada de terceros
   sitio:
+    needs: origen
     runs-on: ubuntu-latest
+    permissions: { contents: read, pages: write, id-token: write }
     environment: { name: github-pages, url: '${{ steps.p.outputs.page_url }}' }
+    outputs: { url: '${{ steps.p.outputs.page_url }}' }
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5.1.0
+        with: { persist-credentials: false }
       - run: python3 scripts/revisar_tiendas.py --contacto   # no se publica un aviso de privacidad sin contacto
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b   # v5.0.0
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa   # v3.0.1
         with: { path: listo-para-publicar }
       - id: p
-        uses: actions/deploy-pages@v4
-      - name: Abrir el sitio publicado y probarlo sin internet
-        run: pip install playwright && python .github/probar_sitio.py "${{ steps.p.outputs.page_url }}"
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e   # v4.0.5
+  # Abre el sitio ya publicado, con y sin internet. Usa programas de terceros y por eso no tiene permiso para publicar
+  comprobar:
+    needs: sitio
+    runs-on: ubuntu-latest
+    permissions: { contents: read }
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09   # v5.1.0
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1   # v6.3.0
+        with: { python-version: '3.12' }
+      - run: pip install --require-hashes --only-binary :all: -r .github/requisitos-sitio.txt
+      - run: python .github/probar_sitio.py "$SITIO"
+        env: { SITIO: '${{ needs.sitio.outputs.url }}' }

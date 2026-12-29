@@ -55,8 +55,17 @@ static BOOL propia(NSURL *url) { return url && [[url scheme] isEqualToString:@"a
     [barra setTintColor:(oscuro ? [C(UIColor) colorWithRed:169 / 255. green:179 / 255. blue:1 alpha:1] : [C(UIColor) colorWithRed:43 / 255. green:63 / 255. blue:242 / 255. alpha:1])];
     [self setNeedsStatusBarAppearanceUpdate];
 }
+// Tus viajes y lugares no salen del iPhone: la carpeta donde los guarda la página queda fuera de las copias de iCloud y de la computadora,
+// igual que en Android. Se marca en cada arranque porque la marca vive en la carpeta.
+- (void)sinCopias {
+    NSFileManager *archivos = [C(NSFileManager) defaultManager];
+    NSURL *carpeta = [[[archivos URLsForDirectory:5 inDomains:1] lastObject] URLByAppendingPathComponent:@"WebKit"]; // Library/WebKit
+    [archivos createDirectoryAtURL:carpeta withIntermediateDirectories:YES attributes:nil error:NULL];
+    [carpeta setResourceValue:[C(NSNumber) numberWithBool:YES] forKey:@"NSURLIsExcludedFromBackupKey" error:NULL];
+}
 - (void)viewDidLoad {
     [super viewDidLoad];
+    [self sinCopias];
     WKWebViewConfiguration *config = [C(WKWebViewConfiguration) new];
     [config setURLSchemeHandler:[Archivos new] forURLScheme:@"anden"];
     web = [[C(WKWebView) alloc] initWithFrame:[[self view] bounds] configuration:config];

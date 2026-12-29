@@ -1,5 +1,5 @@
 // Permite usar Andén sin internet, y también con señal que no responde (túneles, wifi saturado).
-const CACHE = 'anden-1.1.0';
+const CACHE = 'anden-1.1.1';
 const ESPERA = 2500; // milisegundos que se le dan a la red antes de usar lo guardado
 
 const pedir = async u => {
