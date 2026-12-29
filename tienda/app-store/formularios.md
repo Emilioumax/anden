@@ -6,8 +6,8 @@ Los textos están en `ficha.txt`. Categoría principal: **Navegación**. Secunda
 | Campo | Respuesta |
 |---|---|
 | Identificador | `mx.anden.app` |
-| URL de privacidad | La dirección de `privacidad.html` en tu sitio |
-| URL de soporte | La dirección de `soporte.html` en tu sitio |
+| URL de privacidad | https://emilioumax.github.io/anden/privacidad.html |
+| URL de soporte | https://emilioumax.github.io/anden/soporte.html |
 | Derechos de contenido | Sí usa contenido de terceros: los datos abiertos de la Secretaría de Movilidad. Lee antes "Licencia de los datos", abajo |
 | Clasificación por edad | Responde "ninguno" o "no" a todo: queda para todas las edades |
 | Cifrado | Ya está declarado en la app: no usa cifrado propio |

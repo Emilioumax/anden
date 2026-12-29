@@ -5,7 +5,7 @@ Los textos están en `ficha.txt`. Categoría: **Mapas y navegación**. Precio: g
 ## Contenido de la app
 | Pregunta | Respuesta |
 |---|---|
-| Aviso de privacidad | La dirección de `privacidad.html` en tu sitio |
+| Aviso de privacidad | https://emilioumax.github.io/anden/privacidad.html |
 | Acceso a la app | Todas las funciones están disponibles sin acceso especial |
 | Anuncios | No contiene anuncios |
 | Público objetivo | 13 a 15, 16 a 17 y 18 o más. No marques menores de 13: activa las reglas de apps para familias |
