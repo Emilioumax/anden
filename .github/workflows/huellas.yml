@@ -1,0 +1,31 @@
+name: Huellas (temporal)
+on: { push: { branches: [huellas] } }
+permissions: { contents: read }
+jobs:
+  huellas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with: { node-version: '22' }
+      - run: |
+          echo "@@ auditoria"; npm audit --json | node -e "const a=JSON.parse(require('fs').readFileSync(0));console.log(JSON.stringify(a.metadata.vulnerabilities));for(const v of Object.values(a.vulnerabilities))console.log(v.name,v.severity,v.range,JSON.stringify(v.via.map(x=>x.title??x)))" || true
+          node -e "const f=require('fs'),p=JSON.parse(f.readFileSync('package.json'));p.devDependencies.esbuild='0.28.2';f.writeFileSync('package.json',JSON.stringify(p,null,2)+'\n')"
+          npm install --package-lock-only --ignore-scripts --no-fund --no-audit
+          echo "@@ candado $(gzip -9nc package-lock.json | base64 -w0)"
+          npm ci --ignore-scripts --no-fund --no-audit
+          echo "@@ firmas"; npm audit signatures || true
+          node scripts/compilar.mjs /tmp/sale && diff -rq /tmp/sale listo-para-publicar && echo "@@ identico" || echo "@@ DISTINTO"
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with: { python-version: '3.12' }
+      - run: |
+          for p in cryptography playwright; do pip install --dry-run --ignore-installed --only-binary :all: --quiet --report "/tmp/$p.json" "$p"; python - "$p" <<'P'
+          import json,sys
+          for x in json.load(open(f'/tmp/{sys.argv[1]}.json'))['install']: print('@@ pip',sys.argv[1],x['metadata']['name'],x['metadata']['version'],x['download_info']['archive_info']['hashes']['sha256'],x['download_info']['url'].rsplit('/',1)[1])
+          P
+          done
+      - env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          gh release view --repo google/bundletool --json tagName,assets --jq '"@@ bundletool \(.tagName) \(.assets[]|select(.name|endswith(".jar"))|.name+" "+(.digest//"sin"))"'
+          gh release download --repo google/bundletool --pattern 'bundletool-all-*.jar' --output b.jar && echo "@@ sha $(sha256sum b.jar)"
