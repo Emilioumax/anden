@@ -14,3 +14,5 @@ jobs:
         with: { path: listo-para-publicar }
       - id: p
         uses: actions/deploy-pages@v4
+      - name: Abrir el sitio publicado y probarlo sin internet
+        run: pip install playwright && python .github/probar_sitio.py "${{ steps.p.outputs.page_url }}"
