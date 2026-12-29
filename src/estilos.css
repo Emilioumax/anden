@@ -212,8 +212,8 @@ fieldset { border: 0; padding: 0; margin: 0 0 1rem; } legend { padding: 0; margi
 }
 /* Y si alcanza el ancho, el título queda a la izquierda y los controles a la derecha */
 @media (max-height: 30rem) and (min-width: 42rem) {
-  :root:not([data-letra='grande']) .portada { position: relative; justify-content: flex-start; max-width: 60rem; padding-left: calc(50% + .5rem); } :root:not([data-letra='grande']) .portada .aire { display: none; }
-  :root:not([data-letra='grande']) :is(.portada .cabeza, .portada > .enorme, .llegada) { position: absolute; left: 1rem; width: calc(50% - 1.5rem); margin-top: 0; top: 4.5rem; } :root:not([data-letra='grande']) .portada .cabeza { top: .5rem; }
+  [data-letra='normal'] .portada { position: relative; justify-content: flex-start; max-width: 60rem; padding-left: calc(50% + .5rem); } [data-letra='normal'] .portada .aire { display: none; }
+  [data-letra='normal'] :is(.portada .cabeza, .portada > .enorme, .llegada) { position: absolute; left: 1rem; width: calc(50% - 1.5rem); margin-top: 0; top: 4.5rem; } [data-letra='normal'] .portada .cabeza { top: .5rem; }
 }
 @media (hover: hover) { .viajes button:hover b, .vecinas button:hover b, .aviso-corto:hover b { text-decoration: underline; text-underline-offset: .2em; } .selector-lista li button:hover, .recorre button:hover { color: var(--azul-texto); } }
 @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }

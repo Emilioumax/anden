@@ -1,6 +1,8 @@
 """Recorre Andén en un Android 16 simulado con toques reales. La app sale del mismo AAB que se sube a Google Play."""
 import html, re, subprocess, sys, time
+from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 C = Path('capturas'); C.mkdir(exist_ok=True); fallas = []
 def adb(*a, bytes_=False, veces=5):
     for _ in range(veces):   # el emulador se desconecta por momentos
@@ -58,6 +60,10 @@ def privacidad():
     toca('Perfil'); adb('shell', 'input', 'swipe', '500', '1700', '500', '200', '200'); adb('shell', 'input', 'swipe', '500', '1700', '500', '200', '200'); time.sleep(1.5); toca('Aviso de privacidad'); busca('Qué guarda'); foto('9-privacidad')
     atras(); busca('Versión 1'); atras(); busca('¿A dónde vas?')
 
+# Siempre a las 10:30 de la mañana en la Ciudad de México: así el resultado no cambia según la hora en que se pruebe
+dia = datetime.now(ZoneInfo('America/Mexico_City')).replace(hour=10, minute=30, second=0)
+for k in ('auto_time', 'auto_time_zone'): adb('shell', 'settings', 'put', 'global', k, '0')
+adb('shell', 'cmd', 'alarm', 'set-timezone', 'America/Mexico_City'); adb('shell', 'cmd', 'alarm', 'set-time', str(int(dia.timestamp() * 1000))); print('Hora del celular:', adb('shell', 'date').strip())
 adb('install', 'prueba.apk'); adb('logcat', '-c'); adb('emu', 'geo', 'fix', '-99.1413', '19.4352')
 permisos = set(re.findall(r'android\.permission\.\w+', adb('shell', 'dumpsys', 'package', 'mx.anden.app'))); print('Permisos:', permisos or 'ninguno'); print('Visor web:', ' '.join(re.findall(r'Current WebView package.*', adb('shell', 'dumpsys', 'webviewupdate'))))
 abre()
@@ -71,7 +77,7 @@ paso('ubicación aproximada', ubicacion)
 paso('atrás cierra el buscador', lambda: (atras(), busca('¿A dónde vas?')))
 paso('privacidad y atrás', privacidad)
 def giro():
-    adb('shell', 'settings', 'put', 'system', 'accelerometer_rotation', '0'); adb('shell', 'settings', 'put', 'system', 'user_rotation', '1'); time.sleep(3); foto('a-acostado'); busca('Inicio'); adb('shell', 'settings', 'put', 'system', 'user_rotation', '0'); time.sleep(2)
+    adb('shell', 'settings', 'put', 'system', 'accelerometer_rotation', '0'); adb('shell', 'settings', 'put', 'system', 'user_rotation', '1'); time.sleep(3); foto('a-acostado'); toca('Mapa'); time.sleep(1); foto('a-acostado-mapa'); toca('Inicio'); adb('shell', 'settings', 'put', 'system', 'user_rotation', '0'); time.sleep(2)
 paso('girar', giro)
 paso('modo oscuro', lambda: (adb('shell', 'cmd', 'uimode', 'night', 'yes'), time.sleep(4), busca('¿A dónde vas?'), foto('b-oscuro')))
 paso('atrás desde Inicio sale de la app', lambda: (atras(), cierto('mx.anden.app' not in foco(), foco())))

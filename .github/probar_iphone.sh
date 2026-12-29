@@ -1,5 +1,11 @@
 # Abre la app en un iPhone y un iPad simulados y ejecuta ios/pruebas/toques.m
-set -e; mkdir -p capturas ~/capturas-anden; APP=salida/Build/Products/Debug-iphonesimulator/Anden.app; fallo=0
+set -e
+# Siempre a las 10:30 de la mañana en la Ciudad de México: así el resultado no cambia según la hora en que se pruebe
+REAL=$(date +%s); DIA=$(TZ=America/Mexico_City date -v10H -v30M -v0S +%s)
+sudo systemsetup -setusingnetworktime off > /dev/null 2>&1 || true; sudo date -u "$(date -u -r "$DIA" +%m%d%H%M%Y.%S)" || true; PUESTA=$(date +%s)
+trap 'sudo date -u "$(date -u -r $((REAL + $(date +%s) - PUESTA)) +%m%d%H%M%Y.%S)" > /dev/null || true; sudo systemsetup -setusingnetworktime on > /dev/null 2>&1 || true' EXIT
+echo "Hora de la prueba: $(TZ=America/Mexico_City date)"
+mkdir -p capturas ~/capturas-anden; APP=salida/Build/Products/Debug-iphonesimulator/Anden.app; fallo=0
 for tipo in iPhone iPad; do
   ID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=[x for k,v in json.load(sys.stdin)['devices'].items() if 'iOS' in k for x in v if x['name'].startswith('$tipo')]; d.sort(key=lambda x: ('Pro Max' in x['name'] or '13-inch' in x['name'])); print(d[-1]['udid'])")
   xcrun simctl boot "$ID"; xcrun simctl bootstatus "$ID" -b > /dev/null
