@@ -1,0 +1,13 @@
+# Avisa cada semana, con una propuesta de cambio, cuando hay versiones nuevas. Nada se aplica solo.
+# Si cambia esbuild o React hay que compilar de nuevo (npm run compilar): origen.yml compara el resultado.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: weekly }
+    cooldown: { default-days: 7 }
+    groups: { dependencias: { patterns: ['*'] } }
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
+    groups: { acciones: { patterns: ['*'] } }
